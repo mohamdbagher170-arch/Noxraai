@@ -119,4 +119,6 @@ document.getElementById("clearHistory").onclick=()=>{if(confirm("فقط تاری
 document.querySelectorAll(".output").forEach(el=>{const observer=new MutationObserver(()=>{if(el.textContent.trim().length>30){const id=el.id;const titles={planOutput:"نقشه پروژه",ideaOutput:"بریف ایده",imageOutput:"درخواست تصویر",appOutput:"سند اپلیکیشن",contentOutput:"طرح محتوا"};if(titles[id]){const m=getMem();const body=el.textContent.trim();if(m.history[m.history.length-1]?.body!==body){m.history.push({title:titles[id],body,when:new Date().toLocaleString("fa-IR")});m.history=m.history.slice(-60);localStorage.setItem(MEMKEY,JSON.stringify(m));if(document.getElementById("memory").classList.contains("active"))renderMemory()}}}});observer.observe(el,{childList:true,subtree:true,characterData:true})});
 renderMemory();
 </script>
+<script type="module" src="firebase-config.js"></script>
+<script type="module" src="firebase-client.js"></script>
 </body></html>
