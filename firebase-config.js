@@ -1,11 +1,10 @@
 // Firebase Web App config for NEXORA PRO.
 // Public web-app identifiers only. Never place service-account JSON or private tokens here.
 window.NEXORA_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBcs8M6hfMul8hSK3F86qEZZZbmbnhj1yE",
-  authDomain: "minigamemaker2d.firebaseapp.com",
-  projectId: "minigamemaker2d",
-  storageBucket: "minigamemaker2d.firebasestorage.app",
-  messagingSenderId: "1093121742676",
-  appId: "1:1093121742676:web:df88552f75da214ca39ac1",
-  measurementId: "G-7RLH1HXSH5"
+  apiKey: "AIzaSyA3XYdDiyqvRE5ZEK_I6tEM4bOvU7KsYrc",
+  authDomain: "nexora-pro-6b745.firebaseapp.com",
+  projectId: "nexora-pro-6b745",
+  storageBucket: "nexora-pro-6b745.firebasestorage.app",
+  messagingSenderId: "895075538041",
+  appId: "1:895075538041:web:2712bb5a9593c89108b0a8"
 };
