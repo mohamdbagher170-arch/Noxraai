@@ -1,6 +1,7 @@
 plugins { id 'com.android.application' }
 
 android {
+    // AndroidX support is enabled in the root gradle.properties.
     namespace 'com.nexora.pro'
     compileSdk 35
     defaultConfig {
