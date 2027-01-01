@@ -274,6 +274,7 @@ async function boot(){
     try{await getRedirectResult(auth);}catch(e){console.warn("Redirect sign-in:",e);}
     onAuthStateChanged(auth,async user=>{
       currentUser=user||null;
+      window.dispatchEvent(new CustomEvent("nexora-auth-state",{detail:{signedIn:!!user,email:user?.email||"",name:user?.displayName||""}}));
       const name=document.getElementById("nxUser"),btn=document.getElementById("nxLogin");
       const accountState=document.getElementById("accountState");
       if(user){name.textContent=user.displayName||user.email||"کاربر";btn.textContent="خروج";if(accountState)accountState.textContent="متصل: "+(user.displayName||user.email||"حساب گوگل");setStatus("حساب متصل");await loadMyProjects();await loadExplore();}
