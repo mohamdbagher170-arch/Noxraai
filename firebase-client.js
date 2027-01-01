@@ -189,8 +189,69 @@ function watchOutputs(){
     }).observe(el,{childList:true,subtree:true,characterData:true});
   });
 }
+
+function wireAI(){
+  const aiButton=(id,mode,promptFn,outputId)=>{
+    const btn=document.getElementById(id); if(!btn)return;
+    const fallback=btn.onclick;
+    btn.onclick=async()=>{
+      if(!currentUser){if(fallback)fallback();alert("برای پاسخ واقعی هوش مصنوعی، ابتدا با گوگل وارد شو.");return;}
+      const prompt=promptFn();
+      if(!prompt.trim()){if(fallback)fallback();return;}
+      btn.disabled=true;
+      const out=document.getElementById(outputId);
+      out.textContent="در حال دریافت پاسخ از Gemini…";
+      try{
+        const result=await httpsCallable(functions,"generateText")({mode,prompt});
+        out.textContent=result.data.text;
+        setStatus("پاسخ AI آماده شد");
+      }catch(e){out.textContent="خطا در تولید پاسخ: "+e.message;setStatus("خطای سرویس AI");}
+      finally{btn.disabled=false;}
+    };
+  };
+  aiButton("planBtn","command",()=>val("projectPrompt"),"planOutput");
+  aiButton("ideaBtn","idea",()=> "نوع خروجی: "+val("ideaType")+"\nموضوع: "+val("ideaInput"),"ideaOutput");
+  aiButton("appBtn","app",()=> "نام پروژه: "+val("appName")+"\nپلتفرم: "+val("appPlatform")+"\nنیازمندی‌ها: "+val("appDesc"),"appOutput");
+  aiButton("contentBtn","content",()=> "قالب: "+val("contentType")+"\nموضوع: "+val("contentInput"),"contentOutput");
+  const gameBtn=document.getElementById("gamePlanBtn");
+  if(gameBtn){
+    const fallback=gameBtn.onclick;
+    gameBtn.onclick=async()=>{
+      if(fallback)fallback();
+      if(!currentUser){alert("نقشه محلی ساخته شد؛ برای طراحی کامل با Gemini وارد حساب گوگل شو.");return;}
+      const prompt="برای این بازی یک سند طراحی کامل (GDD)، معماری فنی، صحنه‌ها، کنترل لمسی، سیستم مراحل، ذخیره‌سازی، صدا و چک‌لیست آزمون تهیه کن. نام: "+val("gameName")+"\nنوع: "+val("gameType")+"\nموتور: "+val("gameEngine")+"\nروش ساخت: "+val("gameBuild")+"\nشرح: "+val("gameDesc");
+      gameBtn.disabled=true;
+      const out=document.getElementById("gameOutput");out.textContent="Gemini در حال طراحی سند بازی است…";
+      try{const r=await httpsCallable(functions,"generateText")({mode:"game",prompt});out.textContent=r.data.text;setStatus("سند بازی AI آماده شد");}
+      catch(e){out.textContent="خطا: "+e.message;}
+      finally{gameBtn.disabled=false;}
+    };
+  }
+  const imagePanel=document.querySelector("#image .workspace .card");
+  if(imagePanel && !document.getElementById("nxImageGenerate")){
+    const btn=$("button",{id:"nxImageGenerate",class:"btn primary"},"✨ تولید تصویر جدید با AI");
+    const status=$("p",{id:"nxImageStatus",class:"nx-muted"},"برای تولید تصویر، توضیح را در کادر بالا بنویس.");
+    const preview=$("img",{id:"nxGeneratedImage",class:"preview",alt:"تصویر تولیدشده"});
+    preview.hidden=true;
+    imagePanel.append(btn,status,preview);
+    btn.onclick=async()=>{
+      if(!currentUser){alert("برای تولید تصویر ابتدا وارد حساب گوگل شو.");return;}
+      const prompt=val("imagePrompt");
+      if(prompt.length<8){alert("توضیح تصویر را کامل‌تر بنویس.");return;}
+      btn.disabled=true;status.textContent="در حال تولید تصویر با Imagen…";
+      try{
+        const result=await httpsCallable(functions,"generateImage")({prompt,aspectRatio:"1:1"});
+        preview.src=result.data.imageUrl;preview.hidden=false;
+        status.textContent="تصویر ساخته و در فضای ذخیره‌سازی حساب تو ذخیره شد.";
+        setStatus("تصویر ذخیره شد");
+      }catch(e){status.textContent="تولید تصویر ناموفق بود: "+e.message;}
+      finally{btn.disabled=false;}
+    };
+  }
+}
+
 async function boot(){
-  injectStyles();injectAccount();addCloudPanels();watchOutputs();
+  injectStyles();injectAccount();addCloudPanels();watchOutputs();wireAI();
   if(!configured){setStatus("نیازمند تنظیم Firebase");return;}
   try{
     const app=initializeApp(cfg);auth=getAuth(app);db=getFirestore(app);functions=getFunctions(app,"us-central1");
