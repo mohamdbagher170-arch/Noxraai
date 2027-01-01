@@ -1,11 +1,11 @@
-// Firebase Web App config.
-// Replace every placeholder with the values from Firebase Console > Project settings > Your apps.
-// These values identify the Firebase app; never put service-account JSON or private API keys here.
+// Firebase Web App config for NEXORA PRO.
+// Public web-app identifiers only. Never place service-account JSON or private tokens here.
 window.NEXORA_FIREBASE_CONFIG = {
-  apiKey: "PASTE_FIREBASE_WEB_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
-  appId: "PASTE_FIREBASE_APP_ID"
+  apiKey: "AIzaSyBcs8M6hfMul8hSK3F86qEZZZbmbnhj1yE",
+  authDomain: "minigamemaker2d.firebaseapp.com",
+  projectId: "minigamemaker2d",
+  storageBucket: "minigamemaker2d.firebasestorage.app",
+  messagingSenderId: "1093121742676",
+  appId: "1:1093121742676:web:df88552f75da214ca39ac1",
+  measurementId: "G-7RLH1HXSH5"
 };
