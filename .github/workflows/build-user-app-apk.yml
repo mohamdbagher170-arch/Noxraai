@@ -31,8 +31,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - name: Install Android SDK packages
-        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
       - name: Decode and validate project
         env:
           PROJECT_PAYLOAD: ${{ inputs.project_payload }}
