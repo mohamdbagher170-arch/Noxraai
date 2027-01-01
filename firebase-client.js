@@ -97,7 +97,7 @@ function card(title,desc,buttons=[]){
   if(buttons.length){const row=$("div",{class:"nx-actions"});buttons.forEach(b=>row.append(b));el.append(row);}
   return el;
 }
-async async function saveCloudProject(title,type,description){
+async function saveCloudProject(title,type,description){
   if(!currentUser || !db)return;
   const text=safeText(description);
   const key=type+":"+title+":"+text;
@@ -144,7 +144,7 @@ async function loadExplore(){
     snap.forEach(s=>{const p=s.data();host.append(card(p.title||"بدون عنوان",(p.type||"پروژه")+"\n"+(p.description||"")));});
   }catch(e){host.append($("p",{class:"nx-muted"},"دریافت Explore ناموفق بود. قوانین Firestore و اتصال را بررسی کن."));console.error(e);}
 }
-async async function createVeo(){
+async function createVeo(){
   const btn=document.getElementById("nxVeoRun"),out=document.getElementById("nxVeoStatus");
   if(!currentUser){alert("برای ساخت ویدیو ابتدا وارد حساب گوگل شو.");return;}
   const prompt=document.getElementById("nxVeoPrompt").value.trim();
