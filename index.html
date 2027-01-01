@@ -11,6 +11,47 @@
 @media(max-width:430px){.grid{grid-template-columns:1fr}.hero h1{font-size:27px}.pill{display:none}.card{padding:16px}}
 
 #nxSignupGate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 10%,#38245f 0,transparent 48%),#090812;overflow:auto}#nxSignupGate[hidden]{display:none}.nx-signup-card{width:min(100%,430px);border:1px solid #59418a;border-radius:26px;padding:28px 22px;background:linear-gradient(145deg,#21183a,#11101c);box-shadow:0 24px 90px #0009;text-align:center}.nx-signup-logo{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;font-size:30px;font-weight:900;background:linear-gradient(135deg,#8154ed,#e16bff);box-shadow:0 0 35px #9b6cff55}.nx-signup-card h1{font-size:25px;margin:8px 0 10px}.nx-signup-card p{font-size:12px;line-height:2;color:#bdb4d2}.nx-signup-card .btn{width:100%;margin-top:11px;min-height:46px}.nx-auth-label{display:block;text-align:right;color:#d8cafa;font-size:11px;margin:13px 2px 5px}.nx-signup-card .field{margin:0 0 5px}.nx-signup-note{font-size:10px!important;color:#8f86a5!important;margin-top:16px}
+
+/* NEXORA dashboard visual refresh */
+.nx-dash-hero{position:relative;isolation:isolate;min-height:390px;border:1px solid #7654b766;border-radius:28px;overflow:hidden;background:#100b20;box-shadow:0 22px 70px #0007}
+.nx-dash-art{position:absolute;inset:0;z-index:-3;background-image:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center 48%;opacity:.58;transform:scale(1.02)}
+.nx-dash-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0b0818f5 0%,#110b20e8 45%,#130b20a8 100%),linear-gradient(0deg,#090812 0%,transparent 48%)}
+.nx-dash-content{position:relative;z-index:2;max-width:660px;padding:clamp(24px,4vw,46px)}
+.nx-dash-kicker,.nx-home-heading>div>span,.nx-quick-top>div>span{font-size:9px;letter-spacing:2.3px;color:#c9aaff;direction:ltr;text-align:right}
+.nx-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7bf2d1;box-shadow:0 0 12px #7bf2d1;margin-left:7px}
+.nx-dash-welcome{margin-top:27px;color:#d4c6eb;font-size:13px}
+.nx-dash-content h1{font-size:clamp(30px,5vw,48px);line-height:1.45;margin:10px 0 13px;max-width:590px}
+.nx-dash-content h1 span{background:linear-gradient(90deg,#d1a8ff,#ffb5ed,#8beaff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.nx-dash-content>p{max-width:510px;color:#c4b9d6;font-size:12px;line-height:2.2}
+.nx-dash-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.nx-dash-actions .btn{min-height:45px;padding-inline:20px}
+.nx-glass-btn{background:#ffffff0b;border-color:#ffffff35;backdrop-filter:blur(8px)}
+.nx-dash-orbit{position:absolute;width:220px;height:220px;left:7%;top:18%;border:1px solid #d4a9ff55;border-radius:50%;display:grid;place-items:center;opacity:.9;box-shadow:0 0 70px #9b5cff22,inset 0 0 55px #9b5cff18}
+.nx-dash-orbit:before,.nx-dash-orbit:after{content:"";position:absolute;inset:18px;border:1px solid #b38aff66;border-radius:50%;transform:rotateX(68deg) rotate(25deg)}
+.nx-dash-orbit:after{inset:-16px;transform:rotateX(68deg) rotate(-28deg);border-color:#78dfff66}
+.nx-orbit-core{width:90px;height:90px;border-radius:28px;display:grid;place-items:center;font-size:48px;font-weight:900;background:linear-gradient(145deg,#c49affaa,#5d36a9aa 55%,#0e1a3a);border:1px solid #e8d3ff;box-shadow:0 0 45px #a56cffaa;text-shadow:0 0 22px white;transform:rotate(-12deg)}
+.nx-dash-orbit i,.nx-dash-orbit b{position:absolute;width:12px;height:12px;border-radius:50%;background:#8feaff;box-shadow:0 0 18px #8feaff;top:24px;right:35px}.nx-dash-orbit b{background:#e9a4ff;top:auto;right:auto;bottom:23px;left:28px}
+.nx-dash-foot{position:absolute;bottom:20px;left:25px;display:flex;gap:10px;color:#a99bbd;font-size:8px;letter-spacing:2px;direction:ltr}
+.nx-dash-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 34px}
+.nx-metric{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #ffffff16;border-radius:17px;background:linear-gradient(135deg,#1a1728,#100f1b);min-width:0}
+.nx-metric-icon{width:39px;height:39px;flex:0 0 39px;border-radius:13px;display:grid;place-items:center;background:#a16cff20;color:#d5b6ff;font-size:22px;border:1px solid #b58aff33}
+.nx-metric b{display:block;font-size:20px}.nx-metric small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.nx-home-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 15px}.nx-home-heading h2{font-size:19px;margin:8px 0 0}.nx-text-link{border:0;background:none;color:#c8a8ff;font-size:11px;padding:8px}
+.nx-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.nx-tool-card{position:relative;overflow:hidden;min-width:0;border:1px solid #ffffff18;border-radius:20px;background:linear-gradient(145deg,#1a1729,#100f1a);cursor:pointer;transition:.22s}
+.nx-tool-card:hover{transform:translateY(-4px);border-color:#a27aff88;box-shadow:0 15px 35px #0005}
+.nx-tool-visual{height:112px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;background:radial-gradient(circle at 50% 55%,var(--tool-glow),transparent 58%),linear-gradient(120deg,#ffffff08,transparent)}
+.nx-tool-visual>span{position:absolute;top:12px;left:14px;font-size:10px;color:#ffffff66;letter-spacing:1px}
+.nx-tool-copy{padding:14px 15px 16px}.nx-tool-copy small{font-size:8px;letter-spacing:1.6px;color:var(--tool-color);direction:ltr;display:block;text-align:right}
+.nx-tool-copy h3{font-size:14px;margin:8px 0}.nx-tool-copy p{font-size:10px;line-height:1.9;min-height:38px;color:#a9a2b9;margin:0 0 12px}.nx-tool-copy>b{font-size:10px;color:#e2d5ff}.nx-tool-copy>b i{font-style:normal;margin-right:5px}
+.nx-tool-purple{--tool-color:#c7a0ff;--tool-glow:#9860ff35}.nx-tool-blue{--tool-color:#80dfff;--tool-glow:#3a9eff35}.nx-tool-pink{--tool-color:#ff9ce4;--tool-glow:#e65abf35}.nx-tool-orange{--tool-color:#ffc18a;--tool-glow:#ff984235}.nx-tool-green{--tool-color:#85e8c2;--tool-glow:#36c99535}.nx-tool-cyan{--tool-color:#8beeff;--tool-glow:#42d5ee35}
+.nx-quick-panel{margin-top:24px;padding:22px;border:1px solid #7954ad66;border-radius:22px;background:radial-gradient(ellipse at 90% 0%,#7544a52c,transparent 50%),linear-gradient(140deg,#1c1730,#100e1a)}
+.nx-quick-top{display:flex;justify-content:space-between;gap:15px;align-items:center}.nx-quick-top h2{font-size:17px;margin:7px 0}.nx-quick-top p{font-size:10px;color:var(--muted);margin:0 0 13px}.nx-quick-spark{font-size:37px;color:#c69cff;text-shadow:0 0 25px #a56cff}
+.nx-quick-panel textarea{width:100%;min-height:88px;resize:vertical;background:#0b0914;border:1px solid #3a2d53;color:#fff;border-radius:14px;padding:13px;outline:none;line-height:1.9;font-size:11px}.nx-quick-panel textarea:focus{border-color:#a47bff}
+.nx-quick-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}.nx-quick-bottom small{font-size:9px;color:var(--muted)}
+.nx-home-disclaimer{font-size:9px;line-height:1.9;color:#89829b;margin-top:15px}.nx-home-disclaimer span{color:#c2a2ff;margin-left:5px}
+@media(max-width:900px){.nx-dash-hero{min-height:350px}.nx-dash-content{max-width:100%;padding:26px 22px}.nx-dash-orbit{width:145px;height:145px;left:-20px;top:auto;bottom:35px;opacity:.55}.nx-orbit-core{width:62px;height:62px;font-size:32px;border-radius:20px}.nx-dash-orbit:before{inset:12px}.nx-dash-orbit:after{inset:-10px}.nx-dash-shade{background:linear-gradient(90deg,#0b0818f5 0%,#110b20e8 62%,#130b20a8 100%),linear-gradient(0deg,#090812 0%,transparent 48%)}.nx-dash-foot{bottom:13px;left:17px}.nx-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-tool-visual{height:92px}.nx-tool-copy{padding:12px}.nx-dash-content h1{font-size:clamp(27px,6vw,38px)}}
+@media(max-width:430px){.nx-dash-hero{min-height:385px;border-radius:23px}.nx-dash-content{padding:24px 18px}.nx-dash-content>p{max-width:90%;font-size:11px}.nx-dash-actions .btn{font-size:10px;padding:10px 12px}.nx-dash-orbit{width:110px;height:110px;bottom:26px;left:-22px}.nx-orbit-core{width:48px;height:48px;font-size:25px}.nx-dash-metrics{gap:7px;margin-bottom:27px}.nx-metric{padding:10px 8px;gap:7px;flex-direction:column;align-items:flex-start}.nx-metric-icon{width:30px;height:30px;flex-basis:30px;font-size:16px;border-radius:10px}.nx-metric b{font-size:17px}.nx-metric small{font-size:8px}.nx-home-heading h2{font-size:16px}.nx-tool-grid{gap:9px}.nx-tool-visual{height:78px;font-size:38px}.nx-tool-copy h3{font-size:12px}.nx-tool-copy p{font-size:9px;min-height:48px}.nx-tool-copy>b{font-size:9px}.nx-quick-panel{padding:16px}.nx-quick-bottom .btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -38,18 +79,35 @@
 <main class="main">
  <header class="top"><div class="crumb">NEXORA PRO <span style="color:#71678b">/</span> <span id="crumb">داشبورد</span></div><div class="topright"><span class="pill">✦ AI Creation Universe</span><div class="avatar">N</div></div></header>
  <section class="page active" id="home">
-  <div class="hero"><div class="eyebrow">YOUR IDEAS. UNLIMITED POSSIBILITIES.</div><h1>جهان ساختن از اینجا<br><span class="gradient">شروع می‌شود.</span></h1><p>یک فضای یکپارچه برای فکر کردن، طراحی کردن، برنامه‌نویسی و ساخت محتوای خلاقانه. ایده‌ات را بنویس و مسیر تبدیل آن به پروژه را مشخص کن.</p><div class="actions"><button class="btn primary" data-go="command">✧ شروع با مرکز فرمان</button><button class="btn" data-go="ideas">کاوش آزمایشگاه‌ها ←</button></div></div>
-  <div class="stats"><div class="stat"><b>05</b><span>آزمایشگاه تخصصی</span></div><div class="stat"><b>01</b><span>مرکز فرمان هوشمند</span></div><div class="stat"><b>∞</b><span>ایده برای ساختن</span></div><div class="stat"><b>v0.1</b><span>نسخه نمایشی</span></div></div>
-  <div class="sectionhead"><h2>آزمایشگاه‌های خلاقیت</h2><span>یک مسیر را انتخاب کن</span></div>
-  <div class="grid">
-   <article class="card" data-open="ideas"><div class="cardicon">💡</div><h3>کارخانه ایده</h3><p>ایده‌پردازی، تحلیل، طراحی بازی و برنامه‌ریزی پروژه.</p><span class="tag">IDEA LAB</span></article>
-   <article class="card" data-open="image"><div class="cardicon">🎨</div><h3>استودیو تصویر</h3><p>بارگذاری تصویر، پیش‌نمایش و آماده‌سازی درخواست ویرایش یا تولید.</p><span class="tag">IMAGE LAB</span></article>
-   <article class="card" data-open="code"><div class="cardicon">⌨️</div><h3>سازنده اپلیکیشن</h3><p>تعریف نیازمندی‌ها، ساختار فایل‌ها و طراحی مسیر توسعه نرم‌افزار.</p><span class="tag">APP BUILDER</span></article>
-   <article class="card" data-open="content"><div class="cardicon">🎬</div><h3>محتوا و ویدیو</h3><p>سناریو، ایده شورتز، شخصیت‌پردازی و پرامپت ویدیویی.</p><span class="tag">CONTENT LAB</span></article>
-   <article class="card" data-open="community"><div class="cardicon">🌐</div><h3>جامعه سازندگان</h3><p>نمونه‌های نمایشی پروژه‌ها و الهام گرفتن از سازندگان دیگر.</p><span class="tag">COMMUNITY</span></article>
-   <article class="card" data-open="command"><div class="cardicon">✧</div><h3>مرکز فرمان AI</h3><p>تبدیل یک درخواست بزرگ به مراحل روشن و قابل پیگیری.</p><span class="tag">COMMAND CENTER</span></article>
+  <div class="nx-dash-hero">
+   <div class="nx-dash-art" role="img" aria-label="هنر دیجیتال انتزاعی بنفش و آبی"></div>
+   <div class="nx-dash-shade"></div>
+   <div class="nx-dash-content">
+    <div class="nx-dash-kicker"><span class="nx-live-dot"></span> NEXORA PRO · CREATIVE UNIVERSE</div>
+    <div class="nx-dash-welcome">خوش اومدی به فضای ساختن</div>
+    <h1>ایده‌ات را به<br><span>یک تجربه واقعی</span> تبدیل کن.</h1>
+    <p>از یک فکر ساده شروع کن؛ مسیر طراحی، ساخت اپلیکیشن، بازی و محتوای خلاقانه را از همین‌جا پیش ببر.</p>
+    <div class="nx-dash-actions"><button class="btn primary" data-go="command">✦ شروع یک پروژه</button><button class="btn nx-glass-btn" data-go="explore">گشت‌وگذار در فضا ←</button></div>
+   </div>
+   <div class="nx-dash-orbit"><div class="nx-orbit-core">N</div><i></i><b></b></div>
+   <div class="nx-dash-foot"><span>CREATE</span><span>·</span><span>BUILD</span><span>·</span><span>EXPLORE</span></div>
   </div>
-  <div class="composer"><label>✧ ایده‌ات را همین‌جا شروع کن</label><textarea id="quickPrompt" placeholder="مثلاً: یک بازی ماجراجویی سه‌بعدی با ۱۰ مرحله طراحی کن..."></textarea><div class="composefoot"><span class="hint">درخواستت به مرکز فرمان منتقل می‌شود.</span><button class="btn primary" id="quickGo">ساخت نقشه پروژه ←</button></div></div>
+  <div class="nx-dash-metrics">
+   <div class="nx-metric"><span class="nx-metric-icon">✧</span><div><b>01</b><small>مرکز فرمان</small></div></div>
+   <div class="nx-metric"><span class="nx-metric-icon">◈</span><div><b>05</b><small>فضای خلاقیت</small></div></div>
+   <div class="nx-metric"><span class="nx-metric-icon">∞</span><div><b>∞</b><small>ایده‌های تازه</small></div></div>
+  </div>
+  <div class="nx-home-heading"><div><span>YOUR CREATIVE TOOLS</span><h2>از کجا شروع می‌کنی؟</h2></div><button class="nx-text-link" data-go="explore">مشاهده همه ←</button></div>
+  <div class="nx-tool-grid">
+   <article class="nx-tool-card nx-tool-purple" data-open="ideas"><div class="nx-tool-visual">✧<span>01</span></div><div class="nx-tool-copy"><small>THINK · PLAN</small><h3>کارخانه ایده</h3><p>ایده خامت را به یک طرح منظم تبدیل کن.</p><b>ورود به آزمایشگاه <i>←</i></b></div></article>
+   <article class="nx-tool-card nx-tool-blue" data-open="image"><div class="nx-tool-visual">▧<span>02</span></div><div class="nx-tool-copy"><small>VISUAL · ART</small><h3>استودیو تصویر</h3><p>تصویر مرجع را بارگذاری و درخواستت را آماده کن.</p><b>ورود به استودیو <i>←</i></b></div></article>
+   <article class="nx-tool-card nx-tool-pink" data-open="code"><div class="nx-tool-visual">⌘<span>03</span></div><div class="nx-tool-copy"><small>DESIGN · DEVELOP</small><h3>سازنده اپلیکیشن</h3><p>نیازمندی‌ها و نقشه شروع اپت را بساز.</p><b>شروع طراحی <i>←</i></b></div></article>
+   <article class="nx-tool-card nx-tool-orange" data-open="content"><div class="nx-tool-visual">▷<span>04</span></div><div class="nx-tool-copy"><small>STORY · VIDEO</small><h3>محتوا و ویدیو</h3><p>برای محتوای بعدی سناریو و طرح آماده کن.</p><b>ورود به بخش محتوا <i>←</i></b></div></article>
+   <article class="nx-tool-card nx-tool-green" data-open="game"><div class="nx-tool-visual">🎮<span>05</span></div><div class="nx-tool-copy"><small>WORLD · GAME</small><h3>استودیوی بازی‌سازی</h3><p>ایده بازی را تعریف و ساختارش را مشخص کن.</p><b>ساخت بازی <i>←</i></b></div></article>
+   <article class="nx-tool-card nx-tool-cyan" data-open="community"><div class="nx-tool-visual">◎<span>06</span></div><div class="nx-tool-copy"><small>SHARE · CONNECT</small><h3>جامعه سازندگان</h3><p>پروژه‌ها و ایده‌های سازندگان را کشف کن.</p><b>ورود به جامعه <i>←</i></b></div></article>
+  </div>
+  <div class="nx-quick-panel"><div class="nx-quick-top"><div><span>QUICK START</span><h2>جرقه بعدی از تو شروع می‌شه.</h2><p>ایده‌ات را بنویس تا یک نقشه اولیه برایش آماده کنی.</p></div><div class="nx-quick-spark">✦</div></div><textarea id="quickPrompt" placeholder="مثلاً یک بازی ماجراجویی با دنیای فانتزی و ۱۰ مرحله طراحی کن..."></textarea><div class="nx-quick-bottom"><small>درخواستت به مرکز فرمان منتقل می‌شود.</small><button class="btn primary" id="quickGo">ساخت نقشه پروژه ←</button></div></div>
+  <div class="nx-home-disclaimer"><span>ⓘ</span> بعضی ابزارها در نسخه فعلی برای طراحی و آماده‌سازی پروژه هستند؛ تولید واقعی تصویر، ویدیو و اپ به سرویس‌های مربوط نیاز دارد.</div>
  </section>
  <section class="page" id="command"><div class="sectionhead"><h2>✧ مرکز فرمان NEXORA</h2><span>COMMAND CENTER</span></div><div class="hero"><div class="eyebrow">FROM PROMPT TO PROJECT PLAN</div><h1>یک ایده بزرگ داری؟<br><span class="gradient">به قدم‌های کوچک تبدیلش کن.</span></h1><p>هدف پروژه را بنویس. NEXORA در این نسخه نمایشی، یک نقشه اجرایی اولیه و قابل ویرایش برایت می‌سازد.</p></div><div class="composer"><label>شرح پروژه</label><textarea id="projectPrompt" placeholder="مثلاً یک اپلیکیشن آموزش زبان با آزمون، سطح‌بندی و ذخیره پیشرفت بساز..."></textarea><div class="composefoot"><span class="hint">هرچه جزئیات بیشتر باشد، نقشه دقیق‌تر می‌شود.</span><button class="btn primary" id="planBtn">✧ تولید نقشه پروژه</button></div></div><div class="sectionhead"><h2>نقشه اجرایی</h2><span id="planStatus">منتظر درخواست تو</span></div><div class="output" id="planOutput">هنوز نقشه‌ای ساخته نشده است. یک توضیح بنویس و روی «تولید نقشه پروژه» بزن.</div><div class="notice">توجه: این خروجی در نسخه فعلی با منطق داخلی مرورگر ساخته می‌شود و هنوز به مدل هوش مصنوعی متصل نیست. برای پاسخ واقعی AI باید سرویس و کلید API امن در بک‌اند اضافه شود.</div></section>
  <section class="page" id="ideas"><div class="sectionhead"><h2>💡 آزمایشگاه ایده</h2><span>IDEA LAB</span></div><div class="workspace"><div class="card"><div class="label">موضوع یا ایده خام</div><textarea class="field" id="ideaInput" rows="5" placeholder="ایده‌ات را توضیح بده..."></textarea><div class="label">نوع خروجی</div><select class="field" id="ideaType"><option>توسعه و بهتر کردن ایده</option><option>طراحی بازی</option><option>ایده کسب‌وکار</option><option>طراحی اپلیکیشن</option><option>برنامه‌ریزی یادگیری</option></select><button class="btn primary" id="ideaBtn">ساخت بریف اولیه</button></div><div class="card"><h3>بریف ایده</h3><div class="output" id="ideaOutput">اینجا خلاصه، هدف، کاربران و قدم‌های بعدی ایده نمایش داده می‌شود.</div></div></div></section>
