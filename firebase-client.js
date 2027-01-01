@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
+  getAuth, GoogleAuthProvider, signInWithCredential, signInWithPopup, signInWithRedirect,
   getRedirectResult, onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
@@ -46,13 +46,19 @@ function injectAccount(){
   const btn=$("button",{id:"nxLogin",class:"nx-auth"},"ورود با گوگل");
   btn.onclick=async()=>{
     if(window.NexoraGoogle && typeof window.NexoraGoogle.signInWithGoogle==="function"){
-      window.NEXORA_NATIVE_GOOGLE_SUCCESS=(name,email,idToken)=>{
-        window.NEXORA_GOOGLE_IDENTITY={name,email,idToken};
-        user.textContent=name||email||"حساب گوگل";
-        status.textContent="حساب گوگل انتخاب شد";
-        btn.textContent="حساب انتخاب شد";
-        btn.disabled=true;
-        window.dispatchEvent(new CustomEvent("nexora-google-signin",{detail:{name,email,idToken}}));
+      window.NEXORA_NATIVE_GOOGLE_SUCCESS=async(name,email,idToken)=>{
+        try{
+          if(!configured||!auth)throw new Error("تنظیمات Firebase کامل نیست؛ ورود واقعی انجام نشد.");
+          if(!idToken)throw new Error("Google ID token دریافت نشد.");
+          const credential=GoogleAuthProvider.credential(idToken);
+          await signInWithCredential(auth,credential);
+          window.dispatchEvent(new CustomEvent("nexora-google-signin",{detail:{name,email}}));
+        }catch(error){
+          status.textContent="ورود حساب ناموفق بود";
+          btn.disabled=false;
+          btn.textContent="ورود با گوگل";
+          alert("اتصال حساب گوگل به NEXORA ناموفق بود: "+(error?.message||"خطای نامشخص"));
+        }
       };
       window.NEXORA_NATIVE_GOOGLE_ERROR=(message)=>alert(message);
       window.NexoraGoogle.signInWithGoogle();
