@@ -42,7 +42,7 @@ jobs:
             if (typeof project[key] !== 'string') throw new Error('Invalid project: missing ' + key);
           }
           const safeName = (process.env.APP_NAME || 'My NEXORA App').replace(/[<>\r\n]/g, '').trim().slice(0, 40) || 'My NEXORA App';
-          const page = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>' + safeName.replace(/[&"]/g, '') + '</title><style>' + project.css + '</style></head><body>' + project.html + '<script>' + project.js.replace(/<\\/script/gi, '<\\\\/script') + '<\\/script></body></html>';
+          const page = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>' + safeName.replace(/[&"]/g, '') + '</title><style>' + project.css + '</style></head><body>' + project.html + '<script>' + project.js.replace(/<\\/script/gi, '<\\/script') + '</script></body></html>';
           fs.writeFileSync('user-apk/www/index.html', page);
           fs.writeFileSync('user-apk/package.json', JSON.stringify({name:'nexora-user-app',version:'1.0.0',private:true,scripts:{build:'echo static web app'}}, null, 2));
           fs.writeFileSync('user-apk/capacitor.config.json', JSON.stringify({appId:'com.nexora.generatedapp',appName:safeName,webDir:'www',bundledWebRuntime:false}, null, 2));
