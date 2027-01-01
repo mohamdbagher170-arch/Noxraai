@@ -401,16 +401,21 @@ renderMemory();
 </script>
 <script>
 window.NEXORA_FIREBASE_MODULE_ERROR='';
-window.addEventListener('error',function(e){
- const target=e.target;
- if(target&&target.tagName==='SCRIPT'&&target.type==='module'){
-  window.NEXORA_FIREBASE_MODULE_ERROR='بارگذاری ماژول Firebase ناموفق بود: '+(target.src||'نشانی نامشخص');
- }
-});
-window.addEventListener('unhandledrejection',function(e){
- window.NEXORA_FIREBASE_MODULE_ERROR='خطای اجرای Firebase: '+(e.reason&&e.reason.message?e.reason.message:String(e.reason||'نامشخص'));
-});
+window.NEXORA_FIREBASE_MODULE_READY=false;
 </script>
-<script type="module" src="firebase-config.js" onerror="window.NEXORA_FIREBASE_MODULE_ERROR='بارگذاری firebase-config.js ناموفق بود؛ اتصال اینترنت یا دسترسی فایل را بررسی کن.'"></script>
-<script type="module" src="firebase-client.js" onerror="window.NEXORA_FIREBASE_MODULE_ERROR='بارگذاری firebase-client.js یا کتابخانه‌های Google Firebase ناموفق بود؛ اتصال اینترنت WebView را بررسی کن.'"></script>
+<script type="module">
+(async function(){
+ try {
+  await import('./firebase-config.js');
+  await import('./firebase-client.js');
+  window.NEXORA_FIREBASE_MODULE_READY=true;
+ } catch(error) {
+  const detail=(error && (error.name+': '+error.message)) || String(error || 'unknown');
+  window.NEXORA_FIREBASE_MODULE_ERROR='خطای واقعی ماژول Firebase: '+detail;
+  const status=document.getElementById('nxSignupStatus');
+  if(status) status.textContent=window.NEXORA_FIREBASE_MODULE_ERROR;
+  console.error('NEXORA Firebase module load failed',error);
+ }
+})();
+</script>
 </body></html>
