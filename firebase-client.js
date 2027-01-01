@@ -45,7 +45,20 @@ function injectAccount(){
   const user=$("span",{id:"nxUser",class:"nx-user"},"مهمان");
   const btn=$("button",{id:"nxLogin",class:"nx-auth"},"ورود با گوگل");
   btn.onclick=async()=>{
-    if(!configured){alert("ابتدا فایل firebase-config.js را با تنظیمات Web App پروژه Firebase تکمیل کن.");return;}
+    if(window.NexoraGoogle && typeof window.NexoraGoogle.signInWithGoogle==="function"){
+      window.NEXORA_NATIVE_GOOGLE_SUCCESS=(name,email,idToken)=>{
+        window.NEXORA_GOOGLE_IDENTITY={name,email,idToken};
+        user.textContent=name||email||"حساب گوگل";
+        status.textContent="حساب گوگل انتخاب شد";
+        btn.textContent="حساب انتخاب شد";
+        btn.disabled=true;
+        window.dispatchEvent(new CustomEvent("nexora-google-signin",{detail:{name,email,idToken}}));
+      };
+      window.NEXORA_NATIVE_GOOGLE_ERROR=(message)=>alert(message);
+      window.NexoraGoogle.signInWithGoogle();
+      return;
+    }
+    if(!configured){alert("ورود ابری در نسخه وب تنظیم نشده است. در نسخه اندروید از انتخاب‌گر رسمی گوگل استفاده می‌شود.");return;}
     if(currentUser){if(confirm("از حساب خارج شوی؟"))await signOut(auth);return;}
     const provider=new GoogleAuthProvider();
     try{await signInWithPopup(auth,provider);}
