@@ -284,3 +284,55 @@ async function boot(){
   }catch(e){setStatus("خطای پیکربندی");console.error(e);}
 }
 boot();
+
+
+async function startOneClickApkBuild(detail) {
+  const status = document.getElementById("nxApkStatus");
+  const button = document.getElementById("nxPrepareApk");
+  const panel = document.getElementById("nxApkBuildPanel");
+  if (!status || !button) return;
+  if (!currentUser || !functions) {
+    status.textContent = "برای ساخت APK باید ابتدا Firebase فعال و با حساب گوگل وارد شده باشی.";
+    panel.hidden = false;
+    return;
+  }
+  button.disabled = true;
+  status.textContent = "درخواست ساخت امن ثبت می‌شود…";
+  panel.hidden = false;
+  try {
+    const start = await httpsCallable(functions, "startUserAppBuild")({
+      projectPayload: detail.payload,
+      appName: detail.appName
+    });
+    const buildId = start.data.buildId;
+    status.textContent = "درخواست ثبت شد؛ در حال ساخت APK در سرور…";
+    const refresh = httpsCallable(functions, "refreshUserAppBuild");
+    for (let i = 0; i < 90; i++) {
+      await new Promise(resolve => setTimeout(resolve, 10000));
+      const result = await refresh({ buildId });
+      if (result.data.status === "succeeded" && result.data.downloadUrl) {
+        status.textContent = "ساخت APK کامل شد. فایل ZIP را دریافت و APK داخل آن را نصب کن.";
+        const link = document.createElement("a");
+        link.href = result.data.downloadUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "دریافت فایل APK (ZIP)";
+        link.style.display = "inline-block";
+        link.style.marginTop = "10px";
+        link.style.color = "#c6aaff";
+        panel.querySelector("#nxApkDownload")?.remove();
+        link.id = "nxApkDownload";
+        panel.append(link);
+        return;
+      }
+      if (result.data.status === "failed") throw new Error(result.data.error || "ساخت ناموفق بود.");
+      status.textContent = "در حال ساخت APK… لطفاً صفحه را نبند. (" + (i + 1) + "/90)";
+    }
+    status.textContent = "ساخت هنوز در حال انجام است. برای پیگیری دوباره دکمه بررسی وضعیت لازم است.";
+  } catch (error) {
+    status.textContent = "ساخت خودکار فعلاً انجام نشد: " + (error.message || "خطای نامشخص");
+  } finally {
+    button.disabled = false;
+  }
+}
+window.addEventListener("nexora-build-apk", event => startOneClickApkBuild(event.detail || {}));
