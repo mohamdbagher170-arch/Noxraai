@@ -147,7 +147,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <button class="btn" id="nxCodeSave">ذخیره پروژه</button>
     <button class="btn" id="nxCodeDownload">دانلود فایل HTML</button>
     <button class="btn" id="nxCodeReset">نمونه آماده</button>
-    <button class="btn primary" id="nxPrepareApk">ساخت بسته و آماده‌سازی APK ابری</button>
+    <button class="btn primary" id="nxPrepareApk">ساخت خودکار APK</button>
    </div>
    <div class="label">HTML</div><textarea class="field" id="nxCodeHtml" rows="7" spellcheck="false" dir="ltr"><main class="app"><h1>Hello, NEXORA!</h1><p>اولین صفحه وب خودت را بساز.</p><button id="hello">Click me</button></main></textarea>
    <div class="label">CSS</div><textarea class="field" id="nxCodeCss" rows="6" spellcheck="false" dir="ltr">body{font-family:Arial,sans-serif;background:#111827;color:white;padding:32px}.app{max-width:600px;margin:10vh auto;padding:28px;border-radius:20px;background:#1f2937}button{padding:12px 18px;border:0;border-radius:10px;background:#9b6cff;color:white}</textarea>
@@ -156,11 +156,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
    <iframe id="nxCodePreview" title="پیش‌نمایش کد" sandbox="allow-scripts" style="width:100%;height:360px;background:#fff;border:1px solid #51436f;border-radius:14px"></iframe>
    <p class="hint">این ویرایشگر برای پروژه‌های وب HTML/CSS/JavaScript است. اجرای کد در محیط جداگانه انجام می‌شود و به فایل‌های گوشی دسترسی مستقیم ندارد.</p>
    <div class="notice" id="nxApkBuildPanel" hidden>
-    <strong>آماده‌سازی ساخت APK</strong>
-    <p>محتوای پروژه را کپی کن، سپس در GitHub وارد Actions ← Build user app as Android APK ← Run workflow شو و آن را در فیلد project_payload بچسبان. بعد از پایان موفق، فایل APK در بخش Artifacts همان اجرا قرار می‌گیرد.</p>
-    <textarea id="nxApkPayload" class="field" rows="4" readonly dir="ltr" placeholder="Payload پروژه اینجا آماده می‌شود..."></textarea>
-    <div class="actions"><button class="btn primary" id="nxCopyApkPayload" type="button">کپی اطلاعات ساخت</button><button class="btn" id="nxOpenApkWorkflow" type="button">بازکردن صفحه ساخت APK در GitHub</button></div>
-    <small id="nxApkStatus">ساخت ابری نیازمند اجرای دستی Workflow در GitHub است؛ این برنامه توکن GitHub را نگهداری نمی‌کند.</small>
+    <strong>ساخت خودکار APK</strong>
+    <p>با زدن دکمه، پروژه به‌صورت امن به سرور ساخت ارسال می‌شود و فایل خروجی پس از تکمیل آماده دریافت خواهد شد.</p>
+    <p id="nxApkStatus">آماده برای ساخت. ورود با حساب گوگل و تنظیمات سرور لازم است.</p>
    </div>
   </div>
 </section>
@@ -280,19 +278,12 @@ document.getElementById("nxPrepareApk").onclick=()=>{
   let binary="";
   for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
   const payload=btoa(binary);
-  if(payload.length>60000){document.getElementById("nxApkStatus").textContent="حجم کد برای فیلد ورودی GitHub Actions بیش از حد مجاز است. کد را کوچک‌تر کن.";nxApkPayload.value="";nxApkPanel.hidden=false;return;}
-  nxApkPayload.value=payload;
+  if(payload.length>60000){document.getElementById("nxApkStatus").textContent="حجم پروژه بیش از محدودیت فعلی ساخت ابری است.";nxApkPanel.hidden=false;return;}
   nxApkPanel.hidden=false;
-  document.getElementById("nxApkStatus").textContent="پروژه آماده است. payload را کپی و در ورودی Workflow قرار بده.";
   nxApkPanel.scrollIntoView({behavior:"smooth",block:"center"});
- }catch(err){alert("آماده‌سازی پروژه انجام نشد: "+err.message);}
+  window.dispatchEvent(new CustomEvent("nexora-build-apk",{detail:{payload,appName:project.name}}));
+ }catch(err){document.getElementById("nxApkStatus").textContent="آماده‌سازی پروژه ناموفق بود: "+err.message;nxApkPanel.hidden=false;}
 };
-document.getElementById("nxCopyApkPayload").onclick=async()=>{
- if(!nxApkPayload.value){alert("ابتدا پروژه را آماده کن.");return;}
- try{await navigator.clipboard.writeText(nxApkPayload.value);document.getElementById("nxApkStatus").textContent="اطلاعات ساخت کپی شد؛ آن را در فیلد project_payload قرار بده.";}
- catch(e){nxApkPayload.focus();nxApkPayload.select();document.execCommand("copy");document.getElementById("nxApkStatus").textContent="متن انتخاب شد؛ اگر خودکار کپی نشد، Copy گوشی را بزن.";}
-};
-document.getElementById("nxOpenApkWorkflow").onclick=()=>window.open(nxApkWorkflowUrl,"_blank","noopener");
 document.getElementById("nxCodeSave").onclick=()=>{const f=codeFiles();rememberProject("پروژه وب "+new Date().toLocaleDateString("fa-IR"),"کد وب",f.html,{...f});alert("پروژه کد در حافظه همین دستگاه ذخیره شد.")};
 document.getElementById("nxCodeDownload").onclick=()=>{const blob=new Blob([codeDocument()],{type:"text/html"}),a=document.createElement("a"),url=URL.createObjectURL(blob);a.href=url;a.download="nexora-web-project.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 document.getElementById("nxCodeReset").onclick=()=>{if(confirm("کد فعلی با نمونه آماده جایگزین شود؟")){document.getElementById("nxCodeHtml").value='<main><h1>Hello, NEXORA!</h1><p>صفحه جدید تو آماده است.</p><button id="hello">Click me</button></main>';document.getElementById("nxCodeCss").value='body{font-family:Arial;background:#111827;color:white;padding:32px}main{max-width:600px;margin:10vh auto;padding:28px;background:#1f2937;border-radius:20px}button{padding:12px 18px;border:0;border-radius:10px;background:#9b6cff;color:white}';document.getElementById("nxCodeJs").value="document.getElementById('hello').onclick=()=>alert('It works!');";runCodePreview()}};
