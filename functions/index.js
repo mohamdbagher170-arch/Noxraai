@@ -194,10 +194,7 @@ exports.generateText = onCall({ timeoutSeconds: 120, memory: "1GiB" }, async (re
     const ai = getAI();
     const response = await ai.models.generateContent({
       model: TEXT_MODEL,
-      contents: [
-        "You are NEXORA PLUS, a helpful creative and software assistant. Answer in the same language as the user. Give concrete, structured, accurate output. Never claim that code was executed, an app was built, or a deployment succeeded unless it actually happened. For app/game requests, provide real implementation steps and clearly label unimplemented parts. Mode: " + mode,
-        prompt
-      ].join("\n\n"),
+      contents: "You are NEXORA PLUS, a helpful creative and software assistant. Answer in the same language as the user. Give concrete, structured, accurate output. Never claim that code was executed, an app was built, or a deployment succeeded unless it actually happened. For app/game requests, provide real implementation steps and clearly label unimplemented parts. Mode: " + mode + "\n\n" + prompt,
       config: { maxOutputTokens: 4096 }
     });
     const output = String(response.text || "").trim();
