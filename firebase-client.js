@@ -259,8 +259,9 @@ async function boot(){
     onAuthStateChanged(auth,async user=>{
       currentUser=user||null;
       const name=document.getElementById("nxUser"),btn=document.getElementById("nxLogin");
-      if(user){name.textContent=user.displayName||user.email||"کاربر";btn.textContent="خروج";setStatus("حساب متصل");await loadMyProjects();await loadExplore();}
-      else{name.textContent="مهمان";btn.textContent="ورود با گوگل";setStatus("وارد حساب نشده‌ای");loadMyProjects();}
+      const accountState=document.getElementById("accountState");
+      if(user){name.textContent=user.displayName||user.email||"کاربر";btn.textContent="خروج";if(accountState)accountState.textContent="متصل: "+(user.displayName||user.email||"حساب گوگل");setStatus("حساب متصل");await loadMyProjects();await loadExplore();}
+      else{name.textContent="مهمان";btn.textContent="ورود با گوگل";if(accountState)accountState.textContent="وارد حساب نشده‌ای؛ ورود گوگل را انجام بده.";setStatus("وارد حساب نشده‌ای");await loadMyProjects();await loadExplore();}
     });
     setStatus("Firebase آماده");
   }catch(e){setStatus("خطای پیکربندی");console.error(e);}
