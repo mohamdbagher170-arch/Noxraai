@@ -226,7 +226,9 @@ exports.generateImage = onCall({ timeoutSeconds: 180, memory: "2GiB" }, async (r
     });
     const imageBytes = result.generatedImages?.[0]?.image?.imageBytes;
     if (!imageBytes) throw new Error("No image bytes returned.");
-    const bucket = getStorage().bucket();
+    const bucketName = process.env.FIREBASE_STORAGE_BUCKET;
+    if (!bucketName) throw new Error("FIREBASE_STORAGE_BUCKET is not configured.");
+    const bucket = getStorage().bucket(bucketName);
     const path = "users/" + uid + "/generatedImages/" + randomUUID() + ".png";
     const token = randomUUID();
     await bucket.file(path).save(Buffer.from(imageBytes, "base64"), {
