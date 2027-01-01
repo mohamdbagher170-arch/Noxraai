@@ -2,6 +2,8 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { setGlobalOptions } = require("firebase-functions/v2");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+const { getStorage } = require("firebase-admin/storage");
+const { randomUUID } = require("crypto");
 const { GoogleGenAI } = require("@google/genai");
 
 initializeApp();
@@ -173,4 +175,72 @@ exports.unpublishProject = onCall(async (request) => {
   const projectSnap = await projectRef.get();
   if (projectSnap.exists) await projectRef.update({ published: false, updatedAt: FieldValue.serverTimestamp() });
   return { published: false };
+});
+
+
+const TEXT_MODEL = process.env.NEXORA_TEXT_MODEL || "gemini-3.8-flash";
+const IMAGE_MODEL = process.env.NEXORA_IMAGE_MODEL || "imagen-4.0-generate-001";
+
+exports.generateText = onCall({ timeoutSeconds: 120, memory: "1GiB" }, async (request) => {
+  const uid = requireUser(request);
+  const prompt = String(request.data?.prompt || "").trim();
+  const mode = String(request.data?.mode || "general");
+  const allowedModes = ["general", "command", "idea", "app", "game", "content"];
+  if (!allowedModes.includes(mode)) throw new HttpsError("invalid-argument", "نوع درخواست معتبر نیست.");
+  if (prompt.length < 3 || prompt.length > 12000) {
+    throw new HttpsError("invalid-argument", "متن درخواست باید بین ۳ تا ۱۲۰۰۰ نویسه باشد.");
+  }
+  try {
+    const ai = getAI();
+    const response = await ai.models.generateContent({
+      model: TEXT_MODEL,
+      contents: [
+        "You are NEXORA PLUS, a helpful creative and software assistant. Answer in the same language as the user. Give concrete, structured, accurate output. Never claim that code was executed, an app was built, or a deployment succeeded unless it actually happened. For app/game requests, provide real implementation steps and clearly label unimplemented parts. Mode: " + mode,
+        prompt
+      ].join("\n\n"),
+      config: { maxOutputTokens: 4096 }
+    });
+    const output = String(response.text || "").trim();
+    if (!output) throw new Error("The model returned an empty response.");
+    return { text: output, model: TEXT_MODEL };
+  } catch (error) {
+    console.error("NEXORA text generation failed", error);
+    throw new HttpsError("internal", "تولید پاسخ هوشمند ناموفق بود. دسترسی مدل و Vertex AI را بررسی کن.");
+  }
+});
+
+exports.generateImage = onCall({ timeoutSeconds: 180, memory: "2GiB" }, async (request) => {
+  const uid = requireUser(request);
+  const prompt = String(request.data?.prompt || "").trim();
+  const aspectRatio = ["1:1", "3:4", "4:3", "9:16", "16:9"].includes(request.data?.aspectRatio)
+    ? request.data.aspectRatio : "1:1";
+  if (prompt.length < 8 || prompt.length > 2500) {
+    throw new HttpsError("invalid-argument", "توضیح تصویر باید بین ۸ تا ۲۵۰۰ نویسه باشد.");
+  }
+  try {
+    const ai = getAI();
+    const result = await ai.models.generateImages({
+      model: IMAGE_MODEL,
+      prompt,
+      config: { numberOfImages: 1, aspectRatio }
+    });
+    const imageBytes = result.generatedImages?.[0]?.image?.imageBytes;
+    if (!imageBytes) throw new Error("No image bytes returned.");
+    const bucket = getStorage().bucket();
+    const path = "users/" + uid + "/generatedImages/" + randomUUID() + ".png";
+    const token = randomUUID();
+    await bucket.file(path).save(Buffer.from(imageBytes, "base64"), {
+      resumable: false,
+      metadata: {
+        contentType: "image/png",
+        metadata: { firebaseStorageDownloadTokens: token }
+      }
+    });
+    const url = "https://firebasestorage.googleapis.com/v0/b/" +
+      bucket.name + "/o/" + encodeURIComponent(path) + "?alt=media&token=" + token;
+    return { imageUrl: url, storagePath: path, model: IMAGE_MODEL };
+  } catch (error) {
+    console.error("NEXORA image generation failed", error);
+    throw new HttpsError("internal", "تولید تصویر ناموفق بود. مجوز Imagen، Storage و سهمیه را بررسی کن.");
+  }
 });
