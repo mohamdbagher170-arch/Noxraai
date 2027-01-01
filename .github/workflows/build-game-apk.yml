@@ -38,6 +38,7 @@ jobs:
           curl -L --fail --retry 3 -o godot.zip "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip"
           unzip -q godot.zip -d godot-bin
           chmod +x godot-bin/Godot_v4.3-stable_linux.x86_64
+          ln -sf "$PWD/Godot_v4.3-stable_linux.x86_64" "$PWD/godot-bin/godot"
           echo "$PWD/godot-bin" >> "$GITHUB_PATH"
 
       - name: Install Godot Android export templates
