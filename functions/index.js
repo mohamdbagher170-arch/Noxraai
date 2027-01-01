@@ -5,6 +5,7 @@ const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const { randomUUID } = require("crypto");
 const { GoogleGenAI } = require("@google/genai");
+const AdmZip = require("adm-zip");
 
 initializeApp();
 setGlobalOptions({ region: "us-central1", maxInstances: 5 });
@@ -292,9 +293,8 @@ exports.startUserAppBuild = onCall({
   }
   const token = githubActionsToken.value();
   if (!token) throw new HttpsError("failed-precondition", "کلید امن GitHub روی سرور تنظیم نشده است.");
-  const createdAfter = new Date(Date.now() - 15000).toISOString();
   const buildRef = await db.collection("userAppBuilds").add({
-    ownerUid: uid, status: "queued", appName, createdAfter,
+    ownerUid: uid, status: "queued", appName,
     createdAt: FieldValue.serverTimestamp()
   });
   try {
@@ -303,7 +303,7 @@ exports.startUserAppBuild = onCall({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ref: "main",
-        inputs: { project_payload: payload, app_name: appName }
+        inputs: { project_payload: payload, app_name: appName, build_id: buildRef.id }
       })
     });
     return { buildId: buildRef.id, status: "queued" };
@@ -332,7 +332,8 @@ exports.refreshUserAppBuild = onCall({
   const token = githubActionsToken.value();
   const workflow = await githubApi("/repos/" + BUILD_REPO + "/actions/workflows/" + BUILD_WORKFLOW, token);
   const runs = await githubApi("/repos/" + BUILD_REPO + "/actions/workflows/" + workflow.id + "/runs?event=workflow_dispatch&branch=main&per_page=20", token);
-  const run = (runs.workflow_runs || []).find(item => item.created_at >= build.createdAfter);
+  const expectedRunTitle = "NEXORA-USER-APK-" + buildId;
+  const run = (runs.workflow_runs || []).find(item => item.display_title === expectedRunTitle);
   if (!run) return { buildId, status: "queued" };
   await ref.update({ githubRunId: run.id, status: run.status === "completed" ? run.conclusion : "building" });
   if (run.status !== "completed") return { buildId, status: "building" };
@@ -353,12 +354,27 @@ exports.refreshUserAppBuild = onCall({
   if (!downloadResponse.ok) throw new HttpsError("internal", "دریافت فایل خروجی از GitHub ناموفق بود.");
   const zipBytes = Buffer.from(await downloadResponse.arrayBuffer());
   if (zipBytes.length < 1000 || zipBytes.length > 100 * 1024 * 1024) throw new HttpsError("internal", "اندازه فایل خروجی معتبر نیست.");
+  let apkBytes;
+  try {
+    const archive = new AdmZip(zipBytes);
+    const apkEntry = archive.getEntries().find(entry => !entry.isDirectory && entry.entryName.toLowerCase().endsWith(".apk"));
+    if (!apkEntry) throw new Error("APK entry missing");
+    apkBytes = apkEntry.getData();
+  } catch (error) {
+    console.error("Could not extract APK artifact", error);
+    await ref.update({ status: "failed", safeError: "APK could not be extracted from build artifact." });
+    return { buildId, status: "failed", error: "فایل APK داخل خروجی ساخت پیدا نشد." };
+  }
+  if (!apkBytes || apkBytes.length < 10000 || apkBytes.length > 100 * 1024 * 1024) {
+    await ref.update({ status: "failed", safeError: "APK size was invalid." });
+    return { buildId, status: "failed", error: "اندازه فایل APK معتبر نیست." };
+  }
   const bucket = getStorage().bucket();
-  const path = "user-app-builds/" + uid + "/" + buildId + ".zip";
+  const path = "user-app-builds/" + uid + "/" + buildId + ".apk";
   const tokenId = randomUUID();
-  await bucket.file(path).save(zipBytes, {
+  await bucket.file(path).save(apkBytes, {
     resumable: false,
-    metadata: { contentType: "application/zip", metadata: { firebaseStorageDownloadTokens: tokenId } }
+    metadata: { contentType: "application/vnd.android.package-archive", metadata: { firebaseStorageDownloadTokens: tokenId } }
   });
   const downloadUrl = "https://firebasestorage.googleapis.com/v0/b/" + bucket.name + "/o/" + encodeURIComponent(path) + "?alt=media&token=" + tokenId;
   await ref.update({ status: "succeeded", downloadUrl, completedAt: FieldValue.serverTimestamp() });
