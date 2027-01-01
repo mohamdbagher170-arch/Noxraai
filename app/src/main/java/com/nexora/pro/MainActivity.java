@@ -22,7 +22,7 @@ public class MainActivity extends Activity {
  private WebView web;
  private CredentialManager credentialManager;
  private final Executor mainExecutor = Executors.newSingleThreadExecutor();
- private static final String WEB_CLIENT_ID = "PASTE_YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com";
+ private static final String WEB_CLIENT_ID = "895075538041-rv5rdvohbb6lkc0gvdjinj9s9mlo06nm.apps.googleusercontent.com";
 
  @Override public void onCreate(Bundle state){
   super.onCreate(state);
