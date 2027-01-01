@@ -3,6 +3,11 @@ on:
   push:
     paths:
       - 'index.html'
+      - 'firebase-client.js'
+      - 'firebase-config.js'
+      - 'functions/**'
+      - 'firestore.rules'
+      - 'storage.rules'
       - 'app/**'
       - '*.gradle'
       - 'settings.gradle'
