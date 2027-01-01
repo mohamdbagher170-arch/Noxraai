@@ -296,48 +296,71 @@ async function startOneClickApkBuild(detail) {
   const status = document.getElementById("nxApkStatus");
   const button = document.getElementById("nxPrepareApk");
   const panel = document.getElementById("nxApkBuildPanel");
-  if (!status || !button) return;
-  if (!currentUser || !functions) {
-    status.textContent = "برای ساخت APK باید ابتدا Firebase فعال و با حساب گوگل وارد شده باشی.";
+  if (!status || !button || !panel) return;
+  if (!currentUser) {
+    status.textContent = "ابتدا با حساب گوگل وارد شو.";
     panel.hidden = false;
     return;
   }
+  if (!detail || typeof detail.payload !== "string" || !detail.payload) {
+    status.textContent = "اطلاعات پروژه برای ساخت APK پیدا نشد.";
+    panel.hidden = false;
+    return;
+  }
+
+  const workerBase = "https://autumn-paper-8500.mohamdbagher170-492.workers.dev";
+  const buildId = (crypto.randomUUID().replace(/-/g, "") + "00000000000000000000").slice(0, 20).toLowerCase();
   button.disabled = true;
-  status.textContent = "درخواست ساخت امن ثبت می‌شود…";
   panel.hidden = false;
+  status.textContent = "در حال ارسال پروژه به سرویس ساخت APK…";
+
   try {
-    const start = await httpsCallable(functions, "startUserAppBuild")({
-      projectPayload: detail.payload,
-      appName: detail.appName
+    const response = await fetch(workerBase + "/build", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        project_payload: detail.payload,
+        app_name: String(detail.appName || "NEXORA App").slice(0, 40),
+        build_id: buildId
+      })
     });
-    const buildId = start.data.buildId;
-    status.textContent = "درخواست ثبت شد؛ در حال ساخت APK در سرور…";
-    const refresh = httpsCallable(functions, "refreshUserAppBuild");
+    const started = await response.json();
+    if (!response.ok || !started.success) {
+      throw new Error(started.error || started.details || "ثبت درخواست ساخت ناموفق بود.");
+    }
+
+    status.textContent = "درخواست ثبت شد؛ در حال ساخت APK…";
     for (let i = 0; i < 90; i++) {
       await new Promise(resolve => setTimeout(resolve, 10000));
-      const result = await refresh({ buildId });
-      if (result.data.status === "succeeded" && result.data.downloadUrl) {
-        status.textContent = "ساخت APK کامل شد. فایل APK آمادهٔ دریافت و نصب است.";
-        const link = document.createElement("a");
-        link.href = result.data.downloadUrl;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "دانلود مستقیم فایل APK";
-        link.download = (detail.appName || "NEXORA-App").replace(/[^\w\u0600-\u06FF-]+/g, "-") + ".apk";
-        link.style.display = "inline-block";
-        link.style.marginTop = "10px";
-        link.style.color = "#c6aaff";
-        panel.querySelector("#nxApkDownload")?.remove();
-        link.id = "nxApkDownload";
-        panel.append(link);
+      const check = await fetch(workerBase + "/status?build_id=" + encodeURIComponent(buildId));
+      const result = await check.json();
+      if (!check.ok) throw new Error(result.error || "بررسی وضعیت ساخت ناموفق بود.");
+
+      if (result.status === "completed" && result.conclusion === "success") {
+        status.textContent = "ساخت APK با موفقیت تمام شد. برای دریافت فایل، صفحه اجرای GitHub Actions را باز کن و از بخش Artifacts فایل NEXORA-USER-APP-APK را دریافت کن.";
+        if (result.run_url) {
+          const link = document.createElement("a");
+          link.href = result.run_url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "بازکردن نتیجه و دریافت APK در GitHub";
+          link.style.display = "inline-block";
+          link.style.marginTop = "10px";
+          link.style.color = "#c6aaff";
+          panel.querySelector("#nxApkDownload")?.remove();
+          link.id = "nxApkDownload";
+          panel.append(link);
+        }
         return;
       }
-      if (result.data.status === "failed") throw new Error(result.data.error || "ساخت ناموفق بود.");
-      status.textContent = "در حال ساخت APK… لطفاً صفحه را نبند. (" + (i + 1) + "/90)";
+      if (result.status === "completed" && result.conclusion !== "success") {
+        throw new Error("ساخت APK در GitHub ناموفق شد. جزئیات خطا را در صفحه اجرای workflow ببین.");
+      }
+      status.textContent = "در حال ساخت APK… وضعیت: " + (result.status || "queued") + " (" + (i + 1) + "/90)";
     }
-    status.textContent = "ساخت هنوز در حال انجام است. برای پیگیری دوباره دکمه بررسی وضعیت لازم است.";
+    status.textContent = "ساخت هنوز تمام نشده است. بعداً از صفحه اجرای GitHub وضعیت را بررسی کن.";
   } catch (error) {
-    status.textContent = "ساخت خودکار فعلاً انجام نشد: " + (error.message || "خطای نامشخص");
+    status.textContent = "ساخت خودکار انجام نشد: " + (error.message || "خطای نامشخص");
   } finally {
     button.disabled = false;
   }
