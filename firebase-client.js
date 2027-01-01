@@ -54,7 +54,7 @@ function injectAccount(){
   top.prepend(status,user,btn);
 }
 function addCloudPanels(){
-  const community=document.getElementById("community");
+  const community=document.getElementById("explore");
   if(community && !document.getElementById("nxExplore")){
     const panel=$("div",{id:"nxExplore"});
     const heading=$("div",{class:"sectionhead"});
@@ -62,7 +62,10 @@ function addCloudPanels(){
     const refresh=$("button",{class:"btn"},"به‌روزرسانی");
     refresh.onclick=loadExplore;
     panel.append(heading,refresh,$("div",{id:"nxFeed",class:"nx-feed"}));
-    community.append(panel);
+    const mount=document.getElementById("nxExploreMount")||community;
+    mount.append(panel);
+    const pageRefresh=document.getElementById("nxExploreRefreshPage");
+    if(pageRefresh)pageRefresh.onclick=loadExplore;
   }
   const memory=document.getElementById("memory");
   if(memory && !document.getElementById("nxCloudProjects")){
