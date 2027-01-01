@@ -306,7 +306,7 @@ renderMemory();
  const choices=document.getElementById('nxAuthChoices'),googleChoice=document.getElementById('nxGoogleChoice'),localChoice=document.getElementById('nxLocalChoice');
  function showChoices(){choices.hidden=false;form.hidden=true;switchBtn.hidden=true;otherBtn.hidden=true;picker.hidden=true;title.textContent='به NEXORA PRO خوش آمدی';intro.textContent='روش ورود یا ساخت حساب خودت را انتخاب کن.';say('یکی از دو روش زیر را انتخاب کن.');}
  localChoice.addEventListener('click',()=>{choices.hidden=true;form.hidden=false;switchBtn.hidden=false;otherBtn.hidden=false;setMode(readAccounts().length?'login':'register');});
- googleChoice.addEventListener('click',()=>{say('در حال بازکردن انتخاب‌گر حساب گوگل…');googleChoice.disabled=true;let attempts=0;const go=()=>{const b=document.getElementById('nxLogin');if(b){b.click();googleChoice.disabled=false;}else if(++attempts<30)setTimeout(go,300);else{googleChoice.disabled=false;say('اتصال ورود گوگل آماده نشد. برنامه را دوباره باز کن.');}};go();});
+ googleChoice.addEventListener('click',()=>{say('در حال بازکردن انتخاب‌گر حساب گوگل…');googleChoice.disabled=true;let attempts=0;const go=()=>{const b=document.getElementById('nxLogin');if(b){b.click();googleChoice.disabled=false;}else if(++attempts<30)setTimeout(go,300);else{googleChoice.disabled=false;say(window.NEXORA_FIREBASE_MODULE_ERROR||'ماژول ورود گوگل بارگذاری نشد. اتصال اینترنت برنامه یا خطای بارگذاری Firebase را بررسی کن.');}};go();});
  window.addEventListener('nexora-auth-state',event=>{if(event.detail&&event.detail.signedIn){gate.hidden=true;localStorage.removeItem(SESSION_KEY);}});
  const ACCOUNTS_KEY='nexora_local_accounts_v2',OLD_KEY='nexora_local_account_v1',SESSION_KEY='nexora_local_session_v1';
  let mode='register';
@@ -399,6 +399,18 @@ renderMemory();
  }
 })();
 </script>
-<script type="module" src="firebase-config.js"></script>
-<script type="module" src="firebase-client.js"></script>
+<script>
+window.NEXORA_FIREBASE_MODULE_ERROR='';
+window.addEventListener('error',function(e){
+ const target=e.target;
+ if(target&&target.tagName==='SCRIPT'&&target.type==='module'){
+  window.NEXORA_FIREBASE_MODULE_ERROR='بارگذاری ماژول Firebase ناموفق بود: '+(target.src||'نشانی نامشخص');
+ }
+});
+window.addEventListener('unhandledrejection',function(e){
+ window.NEXORA_FIREBASE_MODULE_ERROR='خطای اجرای Firebase: '+(e.reason&&e.reason.message?e.reason.message:String(e.reason||'نامشخص'));
+});
+</script>
+<script type="module" src="firebase-config.js" onerror="window.NEXORA_FIREBASE_MODULE_ERROR='بارگذاری firebase-config.js ناموفق بود؛ اتصال اینترنت یا دسترسی فایل را بررسی کن.'"></script>
+<script type="module" src="firebase-client.js" onerror="window.NEXORA_FIREBASE_MODULE_ERROR='بارگذاری firebase-client.js یا کتابخانه‌های Google Firebase ناموفق بود؛ اتصال اینترنت WebView را بررسی کن.'"></script>
 </body></html>
