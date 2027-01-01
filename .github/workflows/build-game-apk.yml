@@ -60,10 +60,21 @@ jobs:
           EOF
 
       - name: Import project and export debug APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/godot-debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           mkdir -p game-project/build
+          keytool -genkeypair -v \
+            -keystore "$GODOT_ANDROID_KEYSTORE_DEBUG_PATH" \
+            -storepass "$GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD" \
+            -alias "$GODOT_ANDROID_KEYSTORE_DEBUG_USER" \
+            -keypass "$GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
           godot --headless --editor --path game-project --quit
-          godot --headless --path game-project --export-debug "Android" "build/2D-Game-Maker-debug.apk"
+          godot --headless --path game-project --export-debug "Android" "$GITHUB_WORKSPACE/game-project/build/2D-Game-Maker-debug.apk"
           test -s game-project/build/2D-Game-Maker-debug.apk
 
       - name: Upload APK
