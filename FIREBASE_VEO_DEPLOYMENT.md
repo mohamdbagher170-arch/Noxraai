@@ -37,3 +37,13 @@ Host the web app on HTTPS and test Google sign-in there. The current APK uses a 
 
 ## Security
 Keep service-account files, signing keys, API secrets and private tokens out of Git. Use Cloud Functions runtime identity and secret management for server-side credentials. Configure budget alerts and quotas before enabling paid generation.
+
+## Automated GitHub Actions deployment
+
+A manual deployment workflow is available at **Actions → Deploy NEXORA Firebase backend → Run workflow**. Before running it, a project operator must add these repository Actions secrets:
+
+- `FIREBASE_PROJECT_ID`: the Firebase / Google Cloud project ID.
+- `FIREBASE_SERVICE_ACCOUNT`: the complete JSON key for a service account authorized to deploy Firebase rules and Cloud Functions. Keep this only in GitHub Actions Secrets.
+- `FIREBASE_STORAGE_BUCKET`: the exact Storage bucket name from Firebase Console.
+
+The service account also needs the appropriate Firebase deployment and Vertex AI runtime permissions. Cloud Functions deployment may require a billing-enabled project. Do not run deployment until a parent/guardian has reviewed billing, quotas and spending limits. The workflow does not create a Firebase project, enable billing, enable Google APIs, grant model access, or configure Google sign-in providers. After deployment, the web app still needs its real public web config in `firebase-config.js` and an authorized HTTPS domain.
