@@ -1,0 +1,75 @@
+name: Deploy NEXORA Firebase backend
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_functions:
+        description: Deploy Cloud Functions
+        type: boolean
+        default: true
+      deploy_rules:
+        description: Deploy Firestore and Storage rules
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required configuration
+        env:
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_STORAGE_BUCKET: ${{ secrets.FIREBASE_STORAGE_BUCKET }}
+        run: |
+          test -n "$FIREBASE_PROJECT_ID" || { echo "::error::Add FIREBASE_PROJECT_ID repository secret."; exit 1; }
+          test -n "$FIREBASE_SERVICE_ACCOUNT" || { echo "::error::Add FIREBASE_SERVICE_ACCOUNT repository secret."; exit 1; }
+          test -n "$FIREBASE_STORAGE_BUCKET" || { echo "::error::Add FIREBASE_STORAGE_BUCKET repository secret."; exit 1; }
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Configure Functions environment
+        env:
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_STORAGE_BUCKET: ${{ secrets.FIREBASE_STORAGE_BUCKET }}
+        run: |
+          printf 'FIREBASE_STORAGE_BUCKET=%s\n' "$FIREBASE_STORAGE_BUCKET" > "functions/.env.$FIREBASE_PROJECT_ID"
+
+      - name: Validate backend syntax
+        run: node --check functions/index.js
+
+      - name: Deploy Firestore and Storage rules
+        if: inputs.deploy_rules
+        env:
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+        run: firebase deploy --project "$FIREBASE_PROJECT_ID" --only firestore:rules,storage
+
+      - name: Deploy Cloud Functions
+        if: inputs.deploy_functions
+        env:
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+        run: firebase deploy --project "$FIREBASE_PROJECT_ID" --only functions
+
+      - name: Remove generated environment file
+        if: always()
+        env:
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+        run: |
+          if [ -n "$FIREBASE_PROJECT_ID" ]; then
+            rm -f "functions/.env.$FIREBASE_PROJECT_ID"
+          fi
