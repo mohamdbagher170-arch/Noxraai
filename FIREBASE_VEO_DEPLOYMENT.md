@@ -1,26 +1,37 @@
-# Firebase and Veo deployment
+# NEXORA PLUS — Firebase and Veo setup
 
-These files are backend scaffolding. They are not live until deployed to a Firebase project and configured with Google Cloud access.
+## What is now in the repository
+- `firebase-client.js`: Google sign-in UI, authenticated cloud project saving, project list, Explore feed, publish/unpublish calls, and a Veo job request/polling UI.
+- `firebase-config.js`: public Firebase Web App configuration template. Replace the placeholders with the values from Firebase Console.
+- `functions/index.js`: authenticated callable functions for Veo job creation/status and project publication.
+- `firestore.rules` and `storage.rules`: owner-scoped project rules and public-read-only publication rules.
+- The app loads the Firebase client module from `index.html`.
 
-## Required project setup
-1. Create or select a Firebase project owned by the app operator.
-2. Enable Authentication and the Google provider; add the deployed app domain to Authorized domains.
-3. Create a Cloud Firestore database and a Firebase Storage bucket.
-4. Upgrade/enable the billing plan required for Cloud Functions deployment. A parent or guardian should manage any paid billing account and spending limits.
-5. In the linked Google Cloud project, enable the Vertex AI API and grant the Cloud Functions runtime service account permission to invoke Vertex AI. Veo generation may incur charges and is subject to model availability, quota and region restrictions.
-6. Deploy with Firebase CLI from the repository root: `firebase deploy --only functions,firestore:rules,storage`.
+These are implemented code paths, not a claim that a live Firebase project has been configured or deployed. The integration has not yet been verified against a real Firebase project.
 
-## Frontend still needs Firebase web configuration
-The existing `index.html` is still the original prototype. Google sign-in, cloud project sync, and the live Explore UI have not yet been wired into it. Add the Firebase web app configuration to a dedicated frontend config module, then initialize Firebase Auth, Firestore and Storage there. Firebase web config is app identification, not a service-account credential; never put service-account JSON or Veo credentials in the client.
+## Required one-time setup
+1. Create/select a Firebase project controlled by the app operator.
+2. Add a Web App in Firebase Project settings and copy its web config into `firebase-config.js`. Do not paste service-account JSON or private credentials into the repository.
+3. In Firebase Authentication, enable Google as a sign-in provider and add the deployed HTTPS domain to Authorized domains.
+4. Create a Cloud Firestore database and a Firebase Storage bucket. Deploy the repository's rules.
+5. Deploy Cloud Functions. Cloud Functions deployment and Storage can require the Blaze billing plan. A parent/guardian must manage any billing account, spending limits, and paid services.
+6. For Veo, enable the Vertex AI API, configure the Functions runtime service account with the required Vertex AI permissions, and confirm model access, quota, region and billing.
 
-## Veo backend
-The callable functions in `functions/index.js` use the Cloud Functions runtime identity and the Google Gen AI SDK to submit and refresh Veo 3.1 Fast jobs. The selected model is `veo-3.1-fast-generate-001`. The server stores job ownership and status in Firestore. The current scaffold stores the returned provider URI; it does not yet copy the media into Firebase Storage or attach it to a user project.
+## Deploy
+From the repository root, using Firebase CLI and an authenticated project operator:
+```sh
+firebase use YOUR_FIREBASE_PROJECT_ID
+firebase deploy --only firestore:rules,storage,functions
+```
 
-## Accounts, projects and Explore
-Firestore rules make private user projects owner-scoped. The backend includes authenticated publish/unpublish callables. The current frontend Explore page remains demo content until it is replaced with Firestore queries against `publications`; user projects also need frontend CRUD/sync wiring.
+Host the web app on HTTPS and test Google sign-in there. The current APK uses a local WebView asset; Firebase browser authentication inside a `file://` WebView has not been validated. For a production APK, use a verified HTTPS-hosted web origin or implement native Firebase Authentication and secure WebView bridging.
 
-## Shadow Realm / Android game builds
-The current game screen still creates only a local project specification. It does not generate a Godot project or APK. A separate isolated Godot 4 build worker, Android export templates, signing configuration and APK validation pipeline are still required.
+## Important current limitations
+- Firebase config still contains placeholders. Until it is filled in, login, cloud sync and Explore remain unavailable.
+- Veo UI can submit and poll a job after backend deployment, but the returned provider URI is not yet copied to Firebase Storage. Direct playback and permanent account media storage are not guaranteed yet.
+- Image generation/editing and the app/game code-generation engines are not connected to production model/build services.
+- Game Studio still exports a project specification JSON; it does not yet create a complete Godot project or Android APK.
+- No production deployment, real Veo generation, Google sign-in, cross-device sync, Explore publication or APK install test has been completed.
 
-## Do not mark as connected until verified
-Verify Google sign-in, cross-device project persistence, Veo job completion and playable video retrieval, publish/unpublish visibility, and a real install-and-launch test of the Shadow Realm APK before showing a success state in the app.
+## Security
+Keep service-account files, signing keys, API secrets and private tokens out of Git. Use Cloud Functions runtime identity and secret management for server-side credentials. Configure budget alerts and quotas before enabling paid generation.
