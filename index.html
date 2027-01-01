@@ -52,10 +52,12 @@
 @media(max-width:900px){.nx-dash-hero{min-height:350px}.nx-dash-content{max-width:100%;padding:26px 22px}.nx-dash-orbit{width:145px;height:145px;left:-20px;top:auto;bottom:35px;opacity:.55}.nx-orbit-core{width:62px;height:62px;font-size:32px;border-radius:20px}.nx-dash-orbit:before{inset:12px}.nx-dash-orbit:after{inset:-10px}.nx-dash-shade{background:linear-gradient(90deg,#0b0818f5 0%,#110b20e8 62%,#130b20a8 100%),linear-gradient(0deg,#090812 0%,transparent 48%)}.nx-dash-foot{bottom:13px;left:17px}.nx-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-tool-visual{height:92px}.nx-tool-copy{padding:12px}.nx-dash-content h1{font-size:clamp(27px,6vw,38px)}}
 @media(max-width:430px){.nx-dash-hero{min-height:385px;border-radius:23px}.nx-dash-content{padding:24px 18px}.nx-dash-content>p{max-width:90%;font-size:11px}.nx-dash-actions .btn{font-size:10px;padding:10px 12px}.nx-dash-orbit{width:110px;height:110px;bottom:26px;left:-22px}.nx-orbit-core{width:48px;height:48px;font-size:25px}.nx-dash-metrics{gap:7px;margin-bottom:27px}.nx-metric{padding:10px 8px;gap:7px;flex-direction:column;align-items:flex-start}.nx-metric-icon{width:30px;height:30px;flex-basis:30px;font-size:16px;border-radius:10px}.nx-metric b{font-size:17px}.nx-metric small{font-size:8px}.nx-home-heading h2{font-size:16px}.nx-tool-grid{gap:9px}.nx-tool-visual{height:78px;font-size:38px}.nx-tool-copy h3{font-size:12px}.nx-tool-copy p{font-size:9px;min-height:48px}.nx-tool-copy>b{font-size:9px}.nx-quick-panel{padding:16px}.nx-quick-bottom .btn{width:100%}}
 
+
+.nx-signup-card{max-height:calc(100dvh - 24px);overflow:auto}.nx-account-picker{margin-top:12px;padding:12px;border:1px solid #45365f;border-radius:14px;background:#0c0a16;text-align:right}.nx-account-picker[hidden]{display:none}.nx-account-picker strong{display:block;color:#d7c2ff;font-size:11px;margin-bottom:8px}.nx-account-choice{display:flex;width:100%;justify-content:space-between;align-items:center;margin:6px 0;padding:11px 12px;border:1px solid #403454;border-radius:11px;background:#171326;color:#eee8ff;font-size:12px;text-align:right}
 </style>
 </head>
 <body>
-<div id="nxSignupGate"><div class="nx-signup-card"><div class="nx-signup-logo">N</div><div class="eyebrow">WELCOME TO NEXORA PRO</div><h1 id="nxAuthTitle">ساخت حساب NEXORA</h1><p id="nxAuthIntro">یک نام کاربری و رمز محرمانه برای حساب خودت انتخاب کن.</p><form id="nxLocalAuthForm"><label class="nx-auth-label" for="nxLocalName">نام کاربری</label><input id="nxLocalName" class="field" autocomplete="username" minlength="3" maxlength="24" required placeholder="مثلاً Mahdi_01"><label class="nx-auth-label" for="nxLocalPassword">رمز محرمانه</label><input id="nxLocalPassword" class="field" type="password" autocomplete="new-password" minlength="8" required placeholder="حداقل ۸ نویسه"><button class="btn primary" id="nxLocalSubmit" type="submit">ساخت حساب</button></form><button class="btn" id="nxAuthSwitch">قبلاً حساب ساخته‌ام؛ ورود</button><p class="nx-signup-note" id="nxSignupStatus">فعلاً حساب روی همین دستگاه ذخیره می‌شود؛ اتصال ابری و ورود گوگل بعداً اضافه می‌شود.</p></div></div>
+<div id="nxSignupGate"><div class="nx-signup-card"><div class="nx-signup-logo">N</div><div class="eyebrow">WELCOME TO NEXORA PRO</div><h1 id="nxAuthTitle">ساخت حساب NEXORA</h1><p id="nxAuthIntro">حساب خودت را بساز و وارد فضای خلاقیت شو.</p><form id="nxLocalAuthForm"><label class="nx-auth-label" for="nxLocalName">نام کاربری</label><input id="nxLocalName" class="field" autocomplete="username" minlength="3" maxlength="24" required placeholder="نام کاربری"><label class="nx-auth-label" for="nxLocalPassword">رمز عبور</label><input id="nxLocalPassword" class="field" type="password" autocomplete="new-password" minlength="8" required placeholder="حداقل ۸ نویسه"><div id="nxRepeatWrap"><label class="nx-auth-label" for="nxRepeatPassword">تکرار رمز عبور</label><input id="nxRepeatPassword" class="field" type="password" autocomplete="new-password" minlength="8" placeholder="رمز را دوباره وارد کن"></div><button class="btn primary" id="nxLocalSubmit" type="submit">ساخت حساب و ورود</button></form><button class="btn" id="nxAuthSwitch">قبلاً حساب ساخته‌ام؛ ورود</button><button class="btn" id="nxOtherAccounts" type="button">انتخاب حساب دیگر / ساخت حساب جدید</button><div id="nxAccountPicker" class="nx-account-picker" hidden></div><p class="nx-signup-note" id="nxSignupStatus">حساب‌ها فعلاً فقط روی همین دستگاه ذخیره می‌شوند.</p></div></div>
 <div class="app">
 <aside class="side">
  <div class="brand"><div class="logo">N</div><div><b>NEXORA PRO</b><small>AI CREATION UNIVERSE</small></div></div>
@@ -248,76 +250,98 @@ renderMemory();
 (function(){
  const gate=document.getElementById('nxSignupGate'),form=document.getElementById('nxLocalAuthForm');
  const nameInput=document.getElementById('nxLocalName'),passInput=document.getElementById('nxLocalPassword');
+ const repeatInput=document.getElementById('nxRepeatPassword'),repeatWrap=document.getElementById('nxRepeatWrap');
  const title=document.getElementById('nxAuthTitle'),intro=document.getElementById('nxAuthIntro');
  const submit=document.getElementById('nxLocalSubmit'),switchBtn=document.getElementById('nxAuthSwitch');
+ const otherBtn=document.getElementById('nxOtherAccounts'),picker=document.getElementById('nxAccountPicker');
  const status=document.getElementById('nxSignupStatus');
- const ACCOUNT_KEY='nexora_local_account_v1',SESSION_KEY='nexora_local_session_v1';
+ const ACCOUNTS_KEY='nexora_local_accounts_v2',OLD_KEY='nexora_local_account_v1',SESSION_KEY='nexora_local_session_v1';
  let mode='register';
- const readAccount=()=>{try{return JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null')}catch(e){return null}};
- const say=t=>{status.textContent=t};
+ function readAccounts(){
+  try{
+   const v=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'null');
+   if(Array.isArray(v))return v;
+   const old=JSON.parse(localStorage.getItem(OLD_KEY)||'null');
+   if(old&&old.username){localStorage.setItem(ACCOUNTS_KEY,JSON.stringify([old]));return [old];}
+  }catch(e){}
+  return [];
+ }
+ function saveAccounts(a){localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(a));}
+ function say(t){status.textContent=t;}
  function setMode(next){
-  mode=next;const exists=!!readAccount();
-  if(mode==='register'&&exists)mode='login';
+  mode=next;
   title.textContent=mode==='register'?'ساخت حساب NEXORA':'ورود به حساب NEXORA';
-  intro.textContent=mode==='register'?'یک نام کاربری و رمز محرمانه انتخاب کن.':'نام کاربری و رمز محرمانه‌ات را وارد کن.';
-  submit.textContent=mode==='register'?'ساخت حساب':'ورود';
+  intro.textContent=mode==='register'?'نام کاربری و رمزت را وارد کن و رمز را تکرار کن.':'نام کاربری و رمز حساب ذخیره‌شده را وارد کن.';
+  submit.textContent=mode==='register'?'ساخت حساب و ورود':'ورود به حساب';
+  repeatWrap.hidden=mode!=='register';
+  repeatInput.required=mode==='register';
   passInput.autocomplete=mode==='register'?'new-password':'current-password';
-  switchBtn.textContent=mode==='register'?'قبلاً حساب ساخته‌ام؛ ورود':'حساب ندارم؛ ثبت‌نام';
-  say(mode==='register'?'حساب فعلاً فقط روی همین دستگاه ذخیره می‌شود.':'برای ورود، اطلاعات همان حساب این دستگاه را وارد کن.');
+  switchBtn.textContent=mode==='register'?'قبلاً حساب ساخته‌ام؛ ورود':'ساخت حساب جدید';
+  say(mode==='register'?'رمز باید حداقل ۸ نویسه باشد.':'برای ورود، اطلاعات حساب ذخیره‌شده را وارد کن.');
  }
  async function hashPassword(password,salt){
-  if(!window.crypto||!crypto.subtle)throw new Error('امکان رمزنگاری امن در این نسخه WebView فعال نیست؛ برنامه را به‌روزرسانی کن.');
+  if(!window.crypto||!crypto.subtle)throw new Error('رمزنگاری امن در این نسخه WebView در دسترس نیست.');
   const enc=new TextEncoder();
   const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
   const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:120000,hash:'SHA-256'},key,256);
-  return Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  return Array.from(new Uint8Array(bits)).map(x=>x.toString(16).padStart(2,'0')).join('');
  }
  function openAccount(username){
-  localStorage.setItem(SESSION_KEY,username);
-  gate.hidden=true;
-  const state=document.getElementById('accountState');
-  if(state)state.textContent='وارد حساب محلی شدی: '+username+' (فقط همین دستگاه)';
+  localStorage.setItem(SESSION_KEY,username);gate.hidden=true;
+  const state=document.getElementById('accountState');if(state)state.textContent='وارد حساب محلی شدی: '+username+' (فقط همین دستگاه)';
   const user=document.getElementById('nxUser');if(user)user.textContent=username;
   const login=document.getElementById('nxLogin');if(login){login.textContent='حساب محلی';login.disabled=true;}
   const avatar=document.querySelector('.top .avatar');if(avatar)avatar.textContent=username.slice(0,1).toUpperCase();
   window.dispatchEvent(new CustomEvent('nexora-local-auth-state',{detail:{signedIn:true,username}}));
  }
- switchBtn.addEventListener('click',()=>setMode(mode==='register'?'login':'register'));
+ function renderPicker(){
+  picker.replaceChildren();const accounts=readAccounts();
+  const heading=document.createElement('strong');heading.textContent='حساب‌های ذخیره‌شده روی این دستگاه';picker.appendChild(heading);
+  if(!accounts.length){const p=document.createElement('p');p.textContent='هنوز حسابی ذخیره نشده است.';p.style.cssText='font-size:11px;color:#aaa';picker.appendChild(p);}
+  accounts.forEach(acc=>{
+   const btn=document.createElement('button');btn.type='button';btn.className='nx-account-choice';
+   const label=document.createElement('span');label.textContent=acc.username;
+   const action=document.createElement('span');action.textContent='ورود ←';action.style.color='#c9aaff';
+   btn.append(label,action);btn.addEventListener('click',()=>{nameInput.value=acc.username;setMode('login');picker.hidden=true;passInput.focus();say('رمز عبور حساب '+acc.username+' را وارد کن.');});picker.appendChild(btn);
+  });
+  const add=document.createElement('button');add.type='button';add.className='nx-account-choice';add.textContent='＋ ساخت حساب جدید';add.addEventListener('click',()=>{nameInput.value='';passInput.value='';repeatInput.value='';setMode('register');picker.hidden=true;});picker.appendChild(add);
+  picker.hidden=false;
+ }
+ switchBtn.addEventListener('click',()=>{setMode(mode==='register'?'login':'register');picker.hidden=true;});
+ otherBtn.addEventListener('click',renderPicker);
  form.addEventListener('submit',async e=>{
   e.preventDefault();const username=nameInput.value.trim(),password=passInput.value;
-  if(!/^[\p{L}\p{N}_.-]{3,24}$/u.test(username)){say('نام کاربری باید ۳ تا ۲۴ نویسه و فقط شامل حروف، عدد، نقطه، خط تیره یا زیرخط باشد.');return;}
-  if(password.length<8){say('رمز باید حداقل ۸ نویسه داشته باشد.');return;}
+  if(!/^[\p{L}\p{N}_.-]{3,24}$/u.test(username)){say('نام کاربری باید ۳ تا ۲۴ نویسه و شامل حروف، عدد، نقطه، خط تیره یا زیرخط باشد.');return;}
+  if(password.length<8){say('رمز عبور باید حداقل ۸ نویسه داشته باشد.');return;}
+  if(mode==='register'&&password!==repeatInput.value){say('رمز عبور و تکرار آن یکسان نیستند.');repeatInput.focus();return;}
   submit.disabled=true;
   try{
-   const existing=readAccount();
+   const accounts=readAccounts(),found=accounts.find(x=>x.username.toLowerCase()===username.toLowerCase());
    if(mode==='register'){
-    if(existing){say('روی این دستگاه قبلاً حساب ساخته شده؛ وارد شو.');setMode('login');return;}
-    const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(found){say('این نام کاربری قبلاً روی این دستگاه ثبت شده؛ وارد شو یا نام دیگری انتخاب کن.');return;}
+    const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');
     const passwordHash=await hashPassword(password,salt);
-    localStorage.setItem(ACCOUNT_KEY,JSON.stringify({username,salt,passwordHash,createdAt:new Date().toISOString()}));
-    openAccount(username);
+    accounts.push({username,salt,passwordHash,createdAt:new Date().toISOString()});saveAccounts(accounts);openAccount(username);
    }else{
-    if(!existing){say('هنوز حسابی روی این دستگاه ساخته نشده است. ثبت‌نام کن.');setMode('register');return;}
-    const matches=existing.username.toLowerCase()===username.toLowerCase();
-    const passwordHash=await hashPassword(password,existing.salt);
-    if(!matches||passwordHash!==existing.passwordHash){say('نام کاربری یا رمز اشتباه است.');return;}
-    openAccount(existing.username);
+    if(!found){say('این حساب روی این دستگاه پیدا نشد. از «ساخت حساب جدید» استفاده کن.');return;}
+    const hash=await hashPassword(password,found.salt);
+    if(hash!==found.passwordHash){say('رمز عبور اشتباه است.');return;}
+    openAccount(found.username);
    }
-  }catch(err){say(err.message||'ثبت‌نام انجام نشد.');}
-  finally{submit.disabled=false;passInput.value='';}
+  }catch(err){say(err.message||'عملیات حساب انجام نشد.');}
+  finally{submit.disabled=false;passInput.value='';repeatInput.value='';}
  });
- const saved=localStorage.getItem(SESSION_KEY),account=readAccount();
- if(saved&&account&&saved===account.username){openAccount(saved);}
- else if(account){setMode('login');}
- else{setMode('register');}
+ const saved=localStorage.getItem(SESSION_KEY),accounts=readAccounts(),active=accounts.find(x=>x.username===saved);
+ if(active)openAccount(active.username);else setMode(accounts.length?'login':'register');
  const accountSection=document.getElementById('account');
  if(accountSection){
   const card=document.createElement('div');card.className='card';card.style.marginTop='16px';
-  card.innerHTML='<h3>حساب محلی NEXORA</h3><p id="nxLocalAccountInfo" class="nx-muted">حسابی روی این دستگاه ثبت نشده است.</p><button class="btn" id="nxLocalLogout" type="button">خروج از حساب محلی</button>';
+  card.innerHTML='<h3>مدیریت حساب‌ها</h3><p id="nxLocalAccountInfo" class="nx-muted"></p><button class="btn" id="nxLocalSwitch" type="button">تعویض حساب / افزودن حساب</button> <button class="btn" id="nxLocalLogout" type="button">خروج از حساب</button>';
   accountSection.appendChild(card);
-  const info=card.querySelector('#nxLocalAccountInfo'),logout=card.querySelector('#nxLocalLogout');
-  const refresh=()=>{const a=readAccount(),active=localStorage.getItem(SESSION_KEY);info.textContent=a?'نام کاربری: '+a.username+' · '+(active?'واردشده':'خارج‌شده')+' · ذخیره فقط روی همین دستگاه':'حسابی ساخته نشده است.';};
-  logout.addEventListener('click',()=>{localStorage.removeItem(SESSION_KEY);gate.hidden=false;setMode('login');refresh();const st=document.getElementById('accountState');if(st)st.textContent='از حساب محلی خارج شدی.';});
+  const info=card.querySelector('#nxLocalAccountInfo');
+  const refresh=()=>{const list=readAccounts(),current=localStorage.getItem(SESSION_KEY);info.textContent='حساب‌های این دستگاه: '+(list.map(x=>x.username).join('، ')||'ندارد')+' · حساب فعال: '+(current||'هیچ‌کدام');};
+  card.querySelector('#nxLocalSwitch').addEventListener('click',()=>{gate.hidden=false;renderPicker();refresh();});
+  card.querySelector('#nxLocalLogout').addEventListener('click',()=>{localStorage.removeItem(SESSION_KEY);gate.hidden=false;setMode('login');refresh();const st=document.getElementById('accountState');if(st)st.textContent='از حساب خارج شدی.';});
   refresh();
  }
 })();
