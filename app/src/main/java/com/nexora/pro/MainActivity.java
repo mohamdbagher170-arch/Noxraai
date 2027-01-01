@@ -15,7 +15,6 @@ import androidx.credentials.GetCredentialResponse;
 import androidx.credentials.exceptions.GetCredentialException;
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
-import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
@@ -67,13 +66,11 @@ public class MainActivity extends Activity {
      @Override public void onResult(GetCredentialResponse response){
       Credential credential=response.getCredential();
       if(credential instanceof CustomCredential && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(credential.getType())){
-       try{
-        GoogleIdTokenCredential google=GoogleIdTokenCredential.createFrom(((CustomCredential)credential).getData());
-        String token=google.getIdToken();
-        String name=google.getDisplayName()==null?"":google.getDisplayName();
-        String email=google.getId()==null?"":google.getId();
-        sendToPage("window.NEXORA_NATIVE_GOOGLE_SUCCESS && window.NEXORA_NATIVE_GOOGLE_SUCCESS("+org.json.JSONObject.quote(name)+","+org.json.JSONObject.quote(email)+","+org.json.JSONObject.quote(token)+");");
-       }catch(GoogleIdTokenParsingException e){fail("پاسخ حساب گوگل قابل خواندن نبود.");}
+       GoogleIdTokenCredential google=GoogleIdTokenCredential.createFrom(((CustomCredential)credential).getData());
+       String token=google.getIdToken();
+       String name=google.getDisplayName()==null?"":google.getDisplayName();
+       String email=google.getId()==null?"":google.getId();
+       sendToPage("window.NEXORA_NATIVE_GOOGLE_SUCCESS && window.NEXORA_NATIVE_GOOGLE_SUCCESS("+org.json.JSONObject.quote(name)+","+org.json.JSONObject.quote(email)+","+org.json.JSONObject.quote(token)+");");
       }else fail("نوع حساب انتخاب‌شده پشتیبانی نمی‌شود.");
      }
      @Override public void onError(GetCredentialException e){fail("ورود گوگل انجام نشد: "+e.getMessage());}
