@@ -243,3 +243,124 @@ exports.generateImage = onCall({ timeoutSeconds: 180, memory: "2GiB" }, async (r
     throw new HttpsError("internal", "تولید تصویر ناموفق بود. مجوز Imagen، Storage و سهمیه را بررسی کن.");
   }
 });
+
+
+// Secure one-click Android APK builder. The GitHub token is stored only as a
+// Firebase Functions secret and is never sent to the browser or packaged app.
+const { defineSecret } = require("firebase-functions/params");
+const githubActionsToken = defineSecret("GITHUB_ACTIONS_TOKEN");
+const BUILD_WORKFLOW = "build-user-app-apk.yml";
+const BUILD_REPO = "mohamdbagher170-arch/Noxraai";
+
+async function githubApi(path, token, options = {}) {
+  const response = await fetch("https://api.github.com" + path, {
+    ...options,
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: "Bearer " + token,
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(options.headers || {})
+    }
+  });
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error("GitHub API " + response.status + ": " + detail.slice(0, 400));
+  }
+  if (response.status === 204) return null;
+  return response.json();
+}
+
+exports.startUserAppBuild = onCall({
+  timeoutSeconds: 60,
+  memory: "512MiB",
+  secrets: [githubActionsToken]
+}, async (request) => {
+  const uid = requireUser(request);
+  const payload = String(request.data?.projectPayload || "");
+  const appName = String(request.data?.appName || "My NEXORA App").replace(/[<>\\r\\n]/g, "").trim().slice(0, 40) || "My NEXORA App";
+  if (!payload || payload.length > 60000 || !/^[A-Za-z0-9+/=]+$/.test(payload)) {
+    throw new HttpsError("invalid-argument", "حجم یا قالب پروژه معتبر نیست.");
+  }
+  let project;
+  try {
+    project = JSON.parse(Buffer.from(payload, "base64").toString("utf8"));
+  } catch (_) {
+    throw new HttpsError("invalid-argument", "اطلاعات پروژه قابل‌خواندن نیست.");
+  }
+  if (!project || typeof project.html !== "string" || typeof project.css !== "string" || typeof project.js !== "string") {
+    throw new HttpsError("invalid-argument", "فایل‌های HTML، CSS و JavaScript پروژه کامل نیستند.");
+  }
+  const token = githubActionsToken.value();
+  if (!token) throw new HttpsError("failed-precondition", "کلید امن GitHub روی سرور تنظیم نشده است.");
+  const createdAfter = new Date(Date.now() - 15000).toISOString();
+  const buildRef = await db.collection("userAppBuilds").add({
+    ownerUid: uid, status: "queued", appName, createdAfter,
+    createdAt: FieldValue.serverTimestamp()
+  });
+  try {
+    await githubApi("/repos/" + BUILD_REPO + "/actions/workflows/" + BUILD_WORKFLOW + "/dispatches", token, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ref: "main",
+        inputs: { project_payload: payload, app_name: appName }
+      })
+    });
+    return { buildId: buildRef.id, status: "queued" };
+  } catch (error) {
+    await buildRef.update({ status: "failed", safeError: String(error.message).slice(0, 400) });
+    console.error("APK build dispatch failed", error);
+    throw new HttpsError("internal", "ارسال درخواست ساخت APK به سرویس ساخت ناموفق بود. دسترسی Actions را بررسی کن.");
+  }
+});
+
+exports.refreshUserAppBuild = onCall({
+  timeoutSeconds: 120,
+  memory: "1GiB",
+  secrets: [githubActionsToken]
+}, async (request) => {
+  const uid = requireUser(request);
+  const buildId = String(request.data?.buildId || "");
+  if (!/^[A-Za-z0-9]{20}$/.test(buildId)) throw new HttpsError("invalid-argument", "شناسه ساخت معتبر نیست.");
+  const ref = db.collection("userAppBuilds").doc(buildId);
+  const snap = await ref.get();
+  if (!snap.exists || snap.data().ownerUid !== uid) throw new HttpsError("not-found", "درخواست ساخت پیدا نشد.");
+  const build = snap.data();
+  if (build.status === "succeeded" || build.status === "failed") {
+    return { buildId, status: build.status, downloadUrl: build.downloadUrl || null, error: build.safeError || null };
+  }
+  const token = githubActionsToken.value();
+  const workflow = await githubApi("/repos/" + BUILD_REPO + "/actions/workflows/" + BUILD_WORKFLOW, token);
+  const runs = await githubApi("/repos/" + BUILD_REPO + "/actions/workflows/" + workflow.id + "/runs?event=workflow_dispatch&branch=main&per_page=20", token);
+  const run = (runs.workflow_runs || []).find(item => item.created_at >= build.createdAfter);
+  if (!run) return { buildId, status: "queued" };
+  await ref.update({ githubRunId: run.id, status: run.status === "completed" ? run.conclusion : "building" });
+  if (run.status !== "completed") return { buildId, status: "building" };
+  if (run.conclusion !== "success") {
+    await ref.update({ status: "failed", safeError: "GitHub Actions build did not succeed." });
+    return { buildId, status: "failed", error: "ساخت APK در سرویس ابری ناموفق شد." };
+  }
+  const artifacts = await githubApi("/repos/" + BUILD_REPO + "/actions/runs/" + run.id + "/artifacts", token);
+  const artifact = (artifacts.artifacts || []).find(item => item.name === "NEXORA-USER-APP-APK" && !item.expired);
+  if (!artifact) {
+    await ref.update({ status: "failed", safeError: "APK artifact not found." });
+    return { buildId, status: "failed", error: "فایل خروجی APK پیدا نشد." };
+  }
+  const downloadResponse = await fetch("https://api.github.com/repos/" + BUILD_REPO + "/actions/artifacts/" + artifact.id + "/zip", {
+    headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28" },
+    redirect: "follow"
+  });
+  if (!downloadResponse.ok) throw new HttpsError("internal", "دریافت فایل خروجی از GitHub ناموفق بود.");
+  const zipBytes = Buffer.from(await downloadResponse.arrayBuffer());
+  if (zipBytes.length < 1000 || zipBytes.length > 100 * 1024 * 1024) throw new HttpsError("internal", "اندازه فایل خروجی معتبر نیست.");
+  const bucket = getStorage().bucket();
+  const path = "user-app-builds/" + uid + "/" + buildId + ".zip";
+  const tokenId = randomUUID();
+  await bucket.file(path).save(zipBytes, {
+    resumable: false,
+    metadata: { contentType: "application/zip", metadata: { firebaseStorageDownloadTokens: tokenId } }
+  });
+  const downloadUrl = "https://firebasestorage.googleapis.com/v0/b/" + bucket.name + "/o/" + encodeURIComponent(path) + "?alt=media&token=" + tokenId;
+  await ref.update({ status: "succeeded", downloadUrl, completedAt: FieldValue.serverTimestamp() });
+  return { buildId, status: "succeeded", downloadUrl };
+});
