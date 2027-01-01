@@ -311,12 +311,13 @@ async function startOneClickApkBuild(detail) {
       await new Promise(resolve => setTimeout(resolve, 10000));
       const result = await refresh({ buildId });
       if (result.data.status === "succeeded" && result.data.downloadUrl) {
-        status.textContent = "ساخت APK کامل شد. فایل ZIP را دریافت و APK داخل آن را نصب کن.";
+        status.textContent = "ساخت APK کامل شد. فایل APK آمادهٔ دریافت و نصب است.";
         const link = document.createElement("a");
         link.href = result.data.downloadUrl;
         link.target = "_blank";
         link.rel = "noopener";
-        link.textContent = "دریافت فایل APK (ZIP)";
+        link.textContent = "دانلود مستقیم فایل APK";
+        link.download = (detail.appName || "NEXORA-App").replace(/[^\w\u0600-\u06FF-]+/g, "-") + ".apk";
         link.style.display = "inline-block";
         link.style.marginTop = "10px";
         link.style.color = "#c6aaff";
