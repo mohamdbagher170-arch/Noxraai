@@ -9,9 +9,55 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#302052 0,transparent 38%),radial-gradient(ellipse at 0 70%,#17113a 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{position:sticky;top:0;height:100vh;padding:24px 17px;border-left:1px solid var(--line);background:#0c0b15d9;backdrop-filter:blur(18px);display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 27px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 0 28px #9b6cff55}.brand b{font-size:17px;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px;letter-spacing:1.5px;direction:ltr;text-align:right}.navlabel{font-size:10px;color:#77718e;padding:14px 12px 8px}.nav{display:grid;gap:6px}.nav button{border:1px solid transparent;background:transparent;color:#bcb5ce;text-align:right;padding:12px 13px;border-radius:13px;display:flex;align-items:center;gap:12px;transition:.2s}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#9b6cff25,#e16bff0c);border-color:#9b6cff55;color:#fff}.ico{width:23px;text-align:center;font-size:17px}.sidebottom{margin-top:auto;border:1px solid var(--line);border-radius:16px;padding:14px;background:linear-gradient(145deg,#20183a,#11101b)}.sidebottom small{color:var(--muted)}.sidebottom strong{display:block;margin:8px 0;font-size:13px}.main{min-width:0;padding:26px clamp(16px,4vw,48px) 55px;max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:30px;padding:9px 13px;background:#141222;color:#c9c2d9;font-size:11px}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6e4be7,#e16bff);font-weight:bold}.page{display:none;animation:fade .3s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.hero{position:relative;overflow:hidden;border:1px solid #59418a;border-radius:27px;padding:clamp(24px,4vw,43px);background:linear-gradient(115deg,#251944eF,#151226f2 60%,#20152f);box-shadow:0 20px 70px #0005}.hero:after{content:"✦";position:absolute;font-size:190px;color:#c39aff13;left:7%;top:-48px}.eyebrow{color:#c6aaff;font-size:11px;letter-spacing:2px;direction:ltr;text-align:right}.hero h1{font-size:clamp(27px,4vw,43px);margin:14px 0 10px;line-height:1.35}.gradient{background:linear-gradient(90deg,#c39aff,#f29bff,#7deaff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#c2bad4;line-height:2;max-width:650px;font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid var(--line);background:#1b1929;color:#eee8ff;border-radius:12px;padding:11px 17px;font-size:12px;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#a27aff}.btn.primary{background:linear-gradient(110deg,#8154ed,#b65de8);border:0;color:white;box-shadow:0 8px 25px #8b5cf644}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:30px 0 15px}.sectionhead h2{font-size:17px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#171526,#11101b);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0;transition:.22s}.card:hover{border-color:#7658b7;transform:translateY(-3px);box-shadow:0 15px 35px #0003}.cardicon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:#9b6cff20;border:1px solid #9b6cff40;margin-bottom:15px}.card h3{font-size:14px;margin:0 0 8px}.card p{font-size:11px;line-height:1.9;color:var(--muted);margin:0}.tag{display:inline-block;margin-top:13px;border-radius:30px;padding:5px 9px;background:#9b6cff17;color:#c7aaff;font-size:10px}.composer{margin-top:20px;padding:19px;border:1px solid #544077;border-radius:20px;background:#151222}.composer label{font-size:12px;color:#d8cafa;display:block;margin-bottom:11px}.composer textarea{width:100%;min-height:105px;resize:vertical;background:#0d0c16;border:1px solid #302944;color:#fff;border-radius:13px;padding:14px;outline:none;line-height:1.8}.composer textarea:focus,.field:focus{border-color:#a47bff}.composefoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}.hint{font-size:10px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.stat{border:1px solid var(--line);background:#131220;border-radius:16px;padding:16px}.stat b{font-size:23px;display:block}.stat span{font-size:10px;color:var(--muted)}.workspace{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.field{width:100%;background:#0d0c16;border:1px solid #302944;border-radius:12px;color:white;padding:12px;outline:none;margin:7px 0 13px}.label{font-size:11px;color:#c5bdd8}.output{white-space:pre-wrap;line-height:2;color:#ddd5ee;font-size:12px;background:#0c0b14;border:1px solid var(--line);border-radius:13px;padding:15px;min-height:150px}.upload{border:1px dashed #7155a4;border-radius:16px;padding:25px;text-align:center;color:var(--muted);font-size:12px;cursor:pointer}.upload input{display:none}.preview{max-width:100%;max-height:260px;display:block;margin:12px auto;border-radius:12px}.project{display:flex;align-items:center;gap:12px}.project .thumb{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#443078,#1a6b78);display:grid;place-items:center;font-size:22px}.projectinfo{flex:1;min-width:0}.projectinfo b{font-size:12px;display:block}.projectinfo small{color:var(--muted);font-size:10px}.progress{height:5px;border-radius:9px;background:#302b40;margin-top:10px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#9667ff,#5ee4f5);border-radius:9px}.notice{border:1px solid #59452c;background:#211b13;color:#d8c29b;border-radius:13px;padding:12px;font-size:10px;line-height:1.9;margin-top:15px}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;font-size:12px}.mobilehead{display:none}
 @media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-left:0;border-top:1px solid var(--line);background:#0c0b15f2}.brand,.navlabel,.sidebottom{display:none}.nav{display:flex;justify-content:space-around;gap:3px}.nav button{flex:1;justify-content:center;flex-direction:column;gap:3px;padding:7px 2px;font-size:9px}.ico{font-size:17px}.main{padding:17px 14px 100px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}.top{margin-bottom:18px}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}.hero h1{font-size:27px}.pill{display:none}.card{padding:16px}}
+
+#nxSignupGate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 10%,#38245f 0,transparent 48%),#090812;overflow:auto}#nxSignupGate[hidden]{display:none}.nx-signup-card{width:min(100%,430px);border:1px solid #59418a;border-radius:26px;padding:28px 22px;background:linear-gradient(145deg,#21183a,#11101c);box-shadow:0 24px 90px #0009;text-align:center}.nx-signup-logo{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;font-size:30px;font-weight:900;background:linear-gradient(135deg,#8154ed,#e16bff);box-shadow:0 0 35px #9b6cff55}.nx-signup-card h1{font-size:25px;margin:8px 0 10px}.nx-signup-card p{font-size:12px;line-height:2;color:#bdb4d2}.nx-signup-card .btn{width:100%;margin-top:11px;min-height:46px}.nx-auth-label{display:block;text-align:right;color:#d8cafa;font-size:11px;margin:13px 2px 5px}.nx-signup-card .field{margin:0 0 5px}.nx-signup-note{font-size:10px!important;color:#8f86a5!important;margin-top:16px}
+
+/* NEXORA dashboard visual refresh */
+.nx-dash-hero{position:relative;isolation:isolate;min-height:390px;border:1px solid #7654b766;border-radius:28px;overflow:hidden;background:#100b20;box-shadow:0 22px 70px #0007}
+.nx-dash-art{position:absolute;inset:0;z-index:-3;background-image:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center 48%;opacity:.58;transform:scale(1.02)}
+.nx-dash-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0b0818f5 0%,#110b20e8 45%,#130b20a8 100%),linear-gradient(0deg,#090812 0%,transparent 48%)}
+.nx-dash-content{position:relative;z-index:2;max-width:660px;padding:clamp(24px,4vw,46px)}
+.nx-dash-kicker,.nx-home-heading>div>span,.nx-quick-top>div>span{font-size:9px;letter-spacing:2.3px;color:#c9aaff;direction:ltr;text-align:right}
+.nx-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7bf2d1;box-shadow:0 0 12px #7bf2d1;margin-left:7px}
+.nx-dash-welcome{margin-top:27px;color:#d4c6eb;font-size:13px}
+.nx-dash-content h1{font-size:clamp(30px,5vw,48px);line-height:1.45;margin:10px 0 13px;max-width:590px}
+.nx-dash-content h1 span{background:linear-gradient(90deg,#d1a8ff,#ffb5ed,#8beaff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.nx-dash-content>p{max-width:510px;color:#c4b9d6;font-size:12px;line-height:2.2}
+.nx-dash-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.nx-dash-actions .btn{min-height:45px;padding-inline:20px}
+.nx-glass-btn{background:#ffffff0b;border-color:#ffffff35;backdrop-filter:blur(8px)}
+.nx-dash-orbit{position:absolute;width:220px;height:220px;left:7%;top:18%;border:1px solid #d4a9ff55;border-radius:50%;display:grid;place-items:center;opacity:.9;box-shadow:0 0 70px #9b5cff22,inset 0 0 55px #9b5cff18}
+.nx-dash-orbit:before,.nx-dash-orbit:after{content:"";position:absolute;inset:18px;border:1px solid #b38aff66;border-radius:50%;transform:rotateX(68deg) rotate(25deg)}
+.nx-dash-orbit:after{inset:-16px;transform:rotateX(68deg) rotate(-28deg);border-color:#78dfff66}
+.nx-orbit-core{width:90px;height:90px;border-radius:28px;display:grid;place-items:center;font-size:48px;font-weight:900;background:linear-gradient(145deg,#c49affaa,#5d36a9aa 55%,#0e1a3a);border:1px solid #e8d3ff;box-shadow:0 0 45px #a56cffaa;text-shadow:0 0 22px white;transform:rotate(-12deg)}
+.nx-dash-orbit i,.nx-dash-orbit b{position:absolute;width:12px;height:12px;border-radius:50%;background:#8feaff;box-shadow:0 0 18px #8feaff;top:24px;right:35px}.nx-dash-orbit b{background:#e9a4ff;top:auto;right:auto;bottom:23px;left:28px}
+.nx-dash-foot{position:absolute;bottom:20px;left:25px;display:flex;gap:10px;color:#a99bbd;font-size:8px;letter-spacing:2px;direction:ltr}
+.nx-dash-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 34px}
+.nx-metric{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #ffffff16;border-radius:17px;background:linear-gradient(135deg,#1a1728,#100f1b);min-width:0}
+.nx-metric-icon{width:39px;height:39px;flex:0 0 39px;border-radius:13px;display:grid;place-items:center;background:#a16cff20;color:#d5b6ff;font-size:22px;border:1px solid #b58aff33}
+.nx-metric b{display:block;font-size:20px}.nx-metric small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.nx-home-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 15px}.nx-home-heading h2{font-size:19px;margin:8px 0 0}.nx-text-link{border:0;background:none;color:#c8a8ff;font-size:11px;padding:8px}
+.nx-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.nx-tool-card{position:relative;overflow:hidden;min-width:0;border:1px solid #ffffff18;border-radius:20px;background:linear-gradient(145deg,#1a1729,#100f1a);cursor:pointer;transition:.22s}
+.nx-tool-card:hover{transform:translateY(-4px);border-color:#a27aff88;box-shadow:0 15px 35px #0005}
+.nx-tool-visual{height:112px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;background:radial-gradient(circle at 50% 55%,var(--tool-glow),transparent 58%),linear-gradient(120deg,#ffffff08,transparent)}
+.nx-tool-visual>span{position:absolute;top:12px;left:14px;font-size:10px;color:#ffffff66;letter-spacing:1px}
+.nx-tool-copy{padding:14px 15px 16px}.nx-tool-copy small{font-size:8px;letter-spacing:1.6px;color:var(--tool-color);direction:ltr;display:block;text-align:right}
+.nx-tool-copy h3{font-size:14px;margin:8px 0}.nx-tool-copy p{font-size:10px;line-height:1.9;min-height:38px;color:#a9a2b9;margin:0 0 12px}.nx-tool-copy>b{font-size:10px;color:#e2d5ff}.nx-tool-copy>b i{font-style:normal;margin-right:5px}
+.nx-tool-purple{--tool-color:#c7a0ff;--tool-glow:#9860ff35}.nx-tool-blue{--tool-color:#80dfff;--tool-glow:#3a9eff35}.nx-tool-pink{--tool-color:#ff9ce4;--tool-glow:#e65abf35}.nx-tool-orange{--tool-color:#ffc18a;--tool-glow:#ff984235}.nx-tool-green{--tool-color:#85e8c2;--tool-glow:#36c99535}.nx-tool-cyan{--tool-color:#8beeff;--tool-glow:#42d5ee35}
+.nx-quick-panel{margin-top:24px;padding:22px;border:1px solid #7954ad66;border-radius:22px;background:radial-gradient(ellipse at 90% 0%,#7544a52c,transparent 50%),linear-gradient(140deg,#1c1730,#100e1a)}
+.nx-quick-top{display:flex;justify-content:space-between;gap:15px;align-items:center}.nx-quick-top h2{font-size:17px;margin:7px 0}.nx-quick-top p{font-size:10px;color:var(--muted);margin:0 0 13px}.nx-quick-spark{font-size:37px;color:#c69cff;text-shadow:0 0 25px #a56cff}
+.nx-quick-panel textarea{width:100%;min-height:88px;resize:vertical;background:#0b0914;border:1px solid #3a2d53;color:#fff;border-radius:14px;padding:13px;outline:none;line-height:1.9;font-size:11px}.nx-quick-panel textarea:focus{border-color:#a47bff}
+.nx-quick-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}.nx-quick-bottom small{font-size:9px;color:var(--muted)}
+.nx-home-disclaimer{font-size:9px;line-height:1.9;color:#89829b;margin-top:15px}.nx-home-disclaimer span{color:#c2a2ff;margin-left:5px}
+@media(max-width:900px){.nx-dash-hero{min-height:350px}.nx-dash-content{max-width:100%;padding:26px 22px}.nx-dash-orbit{width:145px;height:145px;left:-20px;top:auto;bottom:35px;opacity:.55}.nx-orbit-core{width:62px;height:62px;font-size:32px;border-radius:20px}.nx-dash-orbit:before{inset:12px}.nx-dash-orbit:after{inset:-10px}.nx-dash-shade{background:linear-gradient(90deg,#0b0818f5 0%,#110b20e8 62%,#130b20a8 100%),linear-gradient(0deg,#090812 0%,transparent 48%)}.nx-dash-foot{bottom:13px;left:17px}.nx-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-tool-visual{height:92px}.nx-tool-copy{padding:12px}.nx-dash-content h1{font-size:clamp(27px,6vw,38px)}}
+@media(max-width:430px){.nx-dash-hero{min-height:385px;border-radius:23px}.nx-dash-content{padding:24px 18px}.nx-dash-content>p{max-width:90%;font-size:11px}.nx-dash-actions .btn{font-size:10px;padding:10px 12px}.nx-dash-orbit{width:110px;height:110px;bottom:26px;left:-22px}.nx-orbit-core{width:48px;height:48px;font-size:25px}.nx-dash-metrics{gap:7px;margin-bottom:27px}.nx-metric{padding:10px 8px;gap:7px;flex-direction:column;align-items:flex-start}.nx-metric-icon{width:30px;height:30px;flex-basis:30px;font-size:16px;border-radius:10px}.nx-metric b{font-size:17px}.nx-metric small{font-size:8px}.nx-home-heading h2{font-size:16px}.nx-tool-grid{gap:9px}.nx-tool-visual{height:78px;font-size:38px}.nx-tool-copy h3{font-size:12px}.nx-tool-copy p{font-size:9px;min-height:48px}.nx-tool-copy>b{font-size:9px}.nx-quick-panel{padding:16px}.nx-quick-bottom .btn{width:100%}}
+
+
+.nx-signup-card{max-height:calc(100dvh - 24px);overflow:auto}.nx-account-picker{margin-top:12px;padding:12px;border:1px solid #45365f;border-radius:14px;background:#0c0a16;text-align:right}.nx-account-picker[hidden]{display:none}.nx-account-picker strong{display:block;color:#d7c2ff;font-size:11px;margin-bottom:8px}.nx-account-choice{display:flex;width:100%;justify-content:space-between;align-items:center;margin:6px 0;padding:11px 12px;border:1px solid #403454;border-radius:11px;background:#171326;color:#eee8ff;font-size:12px;text-align:right}
 </style>
 </head>
 <body>
+<div id="nxSignupGate"><div class="nx-signup-card"><div class="nx-signup-logo">N</div><div class="eyebrow">WELCOME TO NEXORA PRO</div><h1 id="nxAuthTitle">ساخت حساب NEXORA</h1><p id="nxAuthIntro">حساب خودت را بساز و وارد فضای خلاقیت شو.</p><form id="nxLocalAuthForm"><label class="nx-auth-label" for="nxLocalName">نام کاربری</label><input id="nxLocalName" class="field" autocomplete="username" minlength="3" maxlength="24" required placeholder="نام کاربری"><label class="nx-auth-label" for="nxLocalPassword">رمز عبور</label><input id="nxLocalPassword" class="field" type="password" autocomplete="new-password" minlength="8" required placeholder="حداقل ۸ نویسه"><div id="nxRepeatWrap"><label class="nx-auth-label" for="nxRepeatPassword">تکرار رمز عبور</label><input id="nxRepeatPassword" class="field" type="password" autocomplete="new-password" minlength="8" placeholder="رمز را دوباره وارد کن"></div><button class="btn primary" id="nxLocalSubmit" type="submit">ساخت حساب و ورود</button></form><button class="btn" id="nxAuthSwitch">قبلاً حساب ساخته‌ام؛ ورود</button><button class="btn" id="nxOtherAccounts" type="button">انتخاب حساب دیگر / ساخت حساب جدید</button><div id="nxAccountPicker" class="nx-account-picker" hidden></div><p class="nx-signup-note" id="nxSignupStatus">حساب‌ها فعلاً فقط روی همین دستگاه ذخیره می‌شوند.</p></div></div>
 <div class="app">
 <aside class="side">
  <div class="brand"><div class="logo">N</div><div><b>NEXORA PRO</b><small>AI CREATION UNIVERSE</small></div></div>
@@ -35,18 +81,35 @@
 <main class="main">
  <header class="top"><div class="crumb">NEXORA PRO <span style="color:#71678b">/</span> <span id="crumb">داشبورد</span></div><div class="topright"><span class="pill">✦ AI Creation Universe</span><div class="avatar">N</div></div></header>
  <section class="page active" id="home">
-  <div class="hero"><div class="eyebrow">YOUR IDEAS. UNLIMITED POSSIBILITIES.</div><h1>جهان ساختن از اینجا<br><span class="gradient">شروع می‌شود.</span></h1><p>یک فضای یکپارچه برای فکر کردن، طراحی کردن، برنامه‌نویسی و ساخت محتوای خلاقانه. ایده‌ات را بنویس و مسیر تبدیل آن به پروژه را مشخص کن.</p><div class="actions"><button class="btn primary" data-go="command">✧ شروع با مرکز فرمان</button><button class="btn" data-go="ideas">کاوش آزمایشگاه‌ها ←</button></div></div>
-  <div class="stats"><div class="stat"><b>05</b><span>آزمایشگاه تخصصی</span></div><div class="stat"><b>01</b><span>مرکز فرمان هوشمند</span></div><div class="stat"><b>∞</b><span>ایده برای ساختن</span></div><div class="stat"><b>v0.1</b><span>نسخه نمایشی</span></div></div>
-  <div class="sectionhead"><h2>آزمایشگاه‌های خلاقیت</h2><span>یک مسیر را انتخاب کن</span></div>
-  <div class="grid">
-   <article class="card" data-open="ideas"><div class="cardicon">💡</div><h3>کارخانه ایده</h3><p>ایده‌پردازی، تحلیل، طراحی بازی و برنامه‌ریزی پروژه.</p><span class="tag">IDEA LAB</span></article>
-   <article class="card" data-open="image"><div class="cardicon">🎨</div><h3>استودیو تصویر</h3><p>بارگذاری تصویر، پیش‌نمایش و آماده‌سازی درخواست ویرایش یا تولید.</p><span class="tag">IMAGE LAB</span></article>
-   <article class="card" data-open="code"><div class="cardicon">⌨️</div><h3>سازنده اپلیکیشن</h3><p>تعریف نیازمندی‌ها، ساختار فایل‌ها و طراحی مسیر توسعه نرم‌افزار.</p><span class="tag">APP BUILDER</span></article>
-   <article class="card" data-open="content"><div class="cardicon">🎬</div><h3>محتوا و ویدیو</h3><p>سناریو، ایده شورتز، شخصیت‌پردازی و پرامپت ویدیویی.</p><span class="tag">CONTENT LAB</span></article>
-   <article class="card" data-open="community"><div class="cardicon">🌐</div><h3>جامعه سازندگان</h3><p>نمونه‌های نمایشی پروژه‌ها و الهام گرفتن از سازندگان دیگر.</p><span class="tag">COMMUNITY</span></article>
-   <article class="card" data-open="command"><div class="cardicon">✧</div><h3>مرکز فرمان AI</h3><p>تبدیل یک درخواست بزرگ به مراحل روشن و قابل پیگیری.</p><span class="tag">COMMAND CENTER</span></article>
+  <div class="nx-dash-hero">
+   <div class="nx-dash-art" role="img" aria-label="هنر دیجیتال انتزاعی بنفش و آبی"></div>
+   <div class="nx-dash-shade"></div>
+   <div class="nx-dash-content">
+    <div class="nx-dash-kicker"><span class="nx-live-dot"></span> NEXORA PRO · CREATIVE UNIVERSE</div>
+    <div class="nx-dash-welcome">خوش اومدی به فضای ساختن</div>
+    <h1>ایده‌ات را به<br><span>یک تجربه واقعی</span> تبدیل کن.</h1>
+    <p>از یک فکر ساده شروع کن؛ مسیر طراحی، ساخت اپلیکیشن، بازی و محتوای خلاقانه را از همین‌جا پیش ببر.</p>
+    <div class="nx-dash-actions"><button class="btn primary" data-go="command">✦ شروع یک پروژه</button><button class="btn nx-glass-btn" data-go="explore">گشت‌وگذار در فضا ←</button></div>
+   </div>
+   <div class="nx-dash-orbit"><div class="nx-orbit-core">N</div><i></i><b></b></div>
+   <div class="nx-dash-foot"><span>CREATE</span><span>·</span><span>BUILD</span><span>·</span><span>EXPLORE</span></div>
   </div>
-  <div class="composer"><label>✧ ایده‌ات را همین‌جا شروع کن</label><textarea id="quickPrompt" placeholder="مثلاً: یک بازی ماجراجویی سه‌بعدی با ۱۰ مرحله طراحی کن..."></textarea><div class="composefoot"><span class="hint">درخواستت به مرکز فرمان منتقل می‌شود.</span><button class="btn primary" id="quickGo">ساخت نقشه پروژه ←</button></div></div>
+  <div class="nx-dash-metrics">
+   <div class="nx-metric"><span class="nx-metric-icon">✧</span><div><b>01</b><small>مرکز فرمان</small></div></div>
+   <div class="nx-metric"><span class="nx-metric-icon">◈</span><div><b>05</b><small>فضای خلاقیت</small></div></div>
+   <div class="nx-metric"><span class="nx-metric-icon">∞</span><div><b>∞</b><small>ایده‌های تازه</small></div></div>
+  </div>
+  <div class="nx-home-heading"><div><span>YOUR CREATIVE TOOLS</span><h2>از کجا شروع می‌کنی؟</h2></div><button class="nx-text-link" data-go="explore">مشاهده همه ←</button></div>
+  <div class="nx-tool-grid">
+   <article class="nx-tool-card nx-tool-purple" data-open="ideas"><div class="nx-tool-visual">✧<span>01</span></div><div class="nx-tool-copy"><small>THINK · PLAN</small><h3>کارخانه ایده</h3><p>ایده خامت را به یک طرح منظم تبدیل کن.</p><b>ورود به آزمایشگاه <i>←</i></b></div></article>
+   <article class="nx-tool-card nx-tool-blue" data-open="image"><div class="nx-tool-visual">▧<span>02</span></div><div class="nx-tool-copy"><small>VISUAL · ART</small><h3>استودیو تصویر</h3><p>تصویر مرجع را بارگذاری و درخواستت را آماده کن.</p><b>ورود به استودیو <i>←</i></b></div></article>
+   <article class="nx-tool-card nx-tool-pink" data-open="code"><div class="nx-tool-visual">⌘<span>03</span></div><div class="nx-tool-copy"><small>DESIGN · DEVELOP</small><h3>سازنده اپلیکیشن</h3><p>نیازمندی‌ها و نقشه شروع اپت را بساز.</p><b>شروع طراحی <i>←</i></b></div></article>
+   <article class="nx-tool-card nx-tool-orange" data-open="content"><div class="nx-tool-visual">▷<span>04</span></div><div class="nx-tool-copy"><small>STORY · VIDEO</small><h3>محتوا و ویدیو</h3><p>برای محتوای بعدی سناریو و طرح آماده کن.</p><b>ورود به بخش محتوا <i>←</i></b></div></article>
+   <article class="nx-tool-card nx-tool-green" data-open="game"><div class="nx-tool-visual">🎮<span>05</span></div><div class="nx-tool-copy"><small>WORLD · GAME</small><h3>استودیوی بازی‌سازی</h3><p>ایده بازی را تعریف و ساختارش را مشخص کن.</p><b>ساخت بازی <i>←</i></b></div></article>
+   <article class="nx-tool-card nx-tool-cyan" data-open="community"><div class="nx-tool-visual">◎<span>06</span></div><div class="nx-tool-copy"><small>SHARE · CONNECT</small><h3>جامعه سازندگان</h3><p>پروژه‌ها و ایده‌های سازندگان را کشف کن.</p><b>ورود به جامعه <i>←</i></b></div></article>
+  </div>
+  <div class="nx-quick-panel"><div class="nx-quick-top"><div><span>QUICK START</span><h2>جرقه بعدی از تو شروع می‌شه.</h2><p>ایده‌ات را بنویس تا یک نقشه اولیه برایش آماده کنی.</p></div><div class="nx-quick-spark">✦</div></div><textarea id="quickPrompt" placeholder="مثلاً یک بازی ماجراجویی با دنیای فانتزی و ۱۰ مرحله طراحی کن..."></textarea><div class="nx-quick-bottom"><small>درخواستت به مرکز فرمان منتقل می‌شود.</small><button class="btn primary" id="quickGo">ساخت نقشه پروژه ←</button></div></div>
+  <div class="nx-home-disclaimer"><span>ⓘ</span> بعضی ابزارها در نسخه فعلی برای طراحی و آماده‌سازی پروژه هستند؛ تولید واقعی تصویر، ویدیو و اپ به سرویس‌های مربوط نیاز دارد.</div>
  </section>
  <section class="page" id="command"><div class="sectionhead"><h2>✧ مرکز فرمان NEXORA</h2><span>COMMAND CENTER</span></div><div class="hero"><div class="eyebrow">FROM PROMPT TO PROJECT PLAN</div><h1>یک ایده بزرگ داری؟<br><span class="gradient">به قدم‌های کوچک تبدیلش کن.</span></h1><p>هدف پروژه را بنویس. NEXORA در این نسخه نمایشی، یک نقشه اجرایی اولیه و قابل ویرایش برایت می‌سازد.</p></div><div class="composer"><label>شرح پروژه</label><textarea id="projectPrompt" placeholder="مثلاً یک اپلیکیشن آموزش زبان با آزمون، سطح‌بندی و ذخیره پیشرفت بساز..."></textarea><div class="composefoot"><span class="hint">هرچه جزئیات بیشتر باشد، نقشه دقیق‌تر می‌شود.</span><button class="btn primary" id="planBtn">✧ تولید نقشه پروژه</button></div></div><div class="sectionhead"><h2>نقشه اجرایی</h2><span id="planStatus">منتظر درخواست تو</span></div><div class="output" id="planOutput">هنوز نقشه‌ای ساخته نشده است. یک توضیح بنویس و روی «تولید نقشه پروژه» بزن.</div><div class="notice">توجه: این خروجی در نسخه فعلی با منطق داخلی مرورگر ساخته می‌شود و هنوز به مدل هوش مصنوعی متصل نیست. برای پاسخ واقعی AI باید سرویس و کلید API امن در بک‌اند اضافه شود.</div></section>
  <section class="page" id="ideas"><div class="sectionhead"><h2>💡 آزمایشگاه ایده</h2><span>IDEA LAB</span></div><div class="workspace"><div class="card"><div class="label">موضوع یا ایده خام</div><textarea class="field" id="ideaInput" rows="5" placeholder="ایده‌ات را توضیح بده..."></textarea><div class="label">نوع خروجی</div><select class="field" id="ideaType"><option>توسعه و بهتر کردن ایده</option><option>طراحی بازی</option><option>ایده کسب‌وکار</option><option>طراحی اپلیکیشن</option><option>برنامه‌ریزی یادگیری</option></select><button class="btn primary" id="ideaBtn">ساخت بریف اولیه</button></div><div class="card"><h3>بریف ایده</h3><div class="output" id="ideaOutput">اینجا خلاصه، هدف، کاربران و قدم‌های بعدی ایده نمایش داده می‌شود.</div></div></div></section>
@@ -181,6 +244,107 @@ runCodePreview();
 renderLocalProjects();
 
 renderMemory();
+</script>
+
+<script>
+(function(){
+ const gate=document.getElementById('nxSignupGate'),form=document.getElementById('nxLocalAuthForm');
+ const nameInput=document.getElementById('nxLocalName'),passInput=document.getElementById('nxLocalPassword');
+ const repeatInput=document.getElementById('nxRepeatPassword'),repeatWrap=document.getElementById('nxRepeatWrap');
+ const title=document.getElementById('nxAuthTitle'),intro=document.getElementById('nxAuthIntro');
+ const submit=document.getElementById('nxLocalSubmit'),switchBtn=document.getElementById('nxAuthSwitch');
+ const otherBtn=document.getElementById('nxOtherAccounts'),picker=document.getElementById('nxAccountPicker');
+ const status=document.getElementById('nxSignupStatus');
+ const ACCOUNTS_KEY='nexora_local_accounts_v2',OLD_KEY='nexora_local_account_v1',SESSION_KEY='nexora_local_session_v1';
+ let mode='register';
+ function readAccounts(){
+  try{
+   const v=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'null');
+   if(Array.isArray(v))return v;
+   const old=JSON.parse(localStorage.getItem(OLD_KEY)||'null');
+   if(old&&old.username){localStorage.setItem(ACCOUNTS_KEY,JSON.stringify([old]));return [old];}
+  }catch(e){}
+  return [];
+ }
+ function saveAccounts(a){localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(a));}
+ function say(t){status.textContent=t;}
+ function setMode(next){
+  mode=next;
+  title.textContent=mode==='register'?'ساخت حساب NEXORA':'ورود به حساب NEXORA';
+  intro.textContent=mode==='register'?'نام کاربری و رمزت را وارد کن و رمز را تکرار کن.':'نام کاربری و رمز حساب ذخیره‌شده را وارد کن.';
+  submit.textContent=mode==='register'?'ساخت حساب و ورود':'ورود به حساب';
+  repeatWrap.hidden=mode!=='register';
+  repeatInput.required=mode==='register';
+  passInput.autocomplete=mode==='register'?'new-password':'current-password';
+  switchBtn.textContent=mode==='register'?'قبلاً حساب ساخته‌ام؛ ورود':'ساخت حساب جدید';
+  say(mode==='register'?'رمز باید حداقل ۸ نویسه باشد.':'برای ورود، اطلاعات حساب ذخیره‌شده را وارد کن.');
+ }
+ async function hashPassword(password,salt){
+  if(!window.crypto||!crypto.subtle)throw new Error('رمزنگاری امن در این نسخه WebView در دسترس نیست.');
+  const enc=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:120000,hash:'SHA-256'},key,256);
+  return Array.from(new Uint8Array(bits)).map(x=>x.toString(16).padStart(2,'0')).join('');
+ }
+ function openAccount(username){
+  localStorage.setItem(SESSION_KEY,username);gate.hidden=true;
+  const state=document.getElementById('accountState');if(state)state.textContent='وارد حساب محلی شدی: '+username+' (فقط همین دستگاه)';
+  const user=document.getElementById('nxUser');if(user)user.textContent=username;
+  const login=document.getElementById('nxLogin');if(login){login.textContent='حساب محلی';login.disabled=true;}
+  const avatar=document.querySelector('.top .avatar');if(avatar)avatar.textContent=username.slice(0,1).toUpperCase();
+  window.dispatchEvent(new CustomEvent('nexora-local-auth-state',{detail:{signedIn:true,username}}));
+ }
+ function renderPicker(){
+  picker.replaceChildren();const accounts=readAccounts();
+  const heading=document.createElement('strong');heading.textContent='حساب‌های ذخیره‌شده روی این دستگاه';picker.appendChild(heading);
+  if(!accounts.length){const p=document.createElement('p');p.textContent='هنوز حسابی ذخیره نشده است.';p.style.cssText='font-size:11px;color:#aaa';picker.appendChild(p);}
+  accounts.forEach(acc=>{
+   const btn=document.createElement('button');btn.type='button';btn.className='nx-account-choice';
+   const label=document.createElement('span');label.textContent=acc.username;
+   const action=document.createElement('span');action.textContent='ورود ←';action.style.color='#c9aaff';
+   btn.append(label,action);btn.addEventListener('click',()=>{nameInput.value=acc.username;setMode('login');picker.hidden=true;passInput.focus();say('رمز عبور حساب '+acc.username+' را وارد کن.');});picker.appendChild(btn);
+  });
+  const add=document.createElement('button');add.type='button';add.className='nx-account-choice';add.textContent='＋ ساخت حساب جدید';add.addEventListener('click',()=>{nameInput.value='';passInput.value='';repeatInput.value='';setMode('register');picker.hidden=true;});picker.appendChild(add);
+  picker.hidden=false;
+ }
+ switchBtn.addEventListener('click',()=>{setMode(mode==='register'?'login':'register');picker.hidden=true;});
+ otherBtn.addEventListener('click',renderPicker);
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const username=nameInput.value.trim(),password=passInput.value;
+  if(!/^[\p{L}\p{N}_.-]{3,24}$/u.test(username)){say('نام کاربری باید ۳ تا ۲۴ نویسه و شامل حروف، عدد، نقطه، خط تیره یا زیرخط باشد.');return;}
+  if(password.length<8){say('رمز عبور باید حداقل ۸ نویسه داشته باشد.');return;}
+  if(mode==='register'&&password!==repeatInput.value){say('رمز عبور و تکرار آن یکسان نیستند.');repeatInput.focus();return;}
+  submit.disabled=true;
+  try{
+   const accounts=readAccounts(),found=accounts.find(x=>x.username.toLowerCase()===username.toLowerCase());
+   if(mode==='register'){
+    if(found){say('این نام کاربری قبلاً روی این دستگاه ثبت شده؛ وارد شو یا نام دیگری انتخاب کن.');return;}
+    const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');
+    const passwordHash=await hashPassword(password,salt);
+    accounts.push({username,salt,passwordHash,createdAt:new Date().toISOString()});saveAccounts(accounts);openAccount(username);
+   }else{
+    if(!found){say('این حساب روی این دستگاه پیدا نشد. از «ساخت حساب جدید» استفاده کن.');return;}
+    const hash=await hashPassword(password,found.salt);
+    if(hash!==found.passwordHash){say('رمز عبور اشتباه است.');return;}
+    openAccount(found.username);
+   }
+  }catch(err){say(err.message||'عملیات حساب انجام نشد.');}
+  finally{submit.disabled=false;passInput.value='';repeatInput.value='';}
+ });
+ const saved=localStorage.getItem(SESSION_KEY),accounts=readAccounts(),active=accounts.find(x=>x.username===saved);
+ if(active)openAccount(active.username);else setMode(accounts.length?'login':'register');
+ const accountSection=document.getElementById('account');
+ if(accountSection){
+  const card=document.createElement('div');card.className='card';card.style.marginTop='16px';
+  card.innerHTML='<h3>مدیریت حساب‌ها</h3><p id="nxLocalAccountInfo" class="nx-muted"></p><button class="btn" id="nxLocalSwitch" type="button">تعویض حساب / افزودن حساب</button> <button class="btn" id="nxLocalLogout" type="button">خروج از حساب</button>';
+  accountSection.appendChild(card);
+  const info=card.querySelector('#nxLocalAccountInfo');
+  const refresh=()=>{const list=readAccounts(),current=localStorage.getItem(SESSION_KEY);info.textContent='حساب‌های این دستگاه: '+(list.map(x=>x.username).join('، ')||'ندارد')+' · حساب فعال: '+(current||'هیچ‌کدام');};
+  card.querySelector('#nxLocalSwitch').addEventListener('click',()=>{gate.hidden=false;renderPicker();refresh();});
+  card.querySelector('#nxLocalLogout').addEventListener('click',()=>{localStorage.removeItem(SESSION_KEY);gate.hidden=false;setMode('login');refresh();const st=document.getElementById('accountState');if(st)st.textContent='از حساب خارج شدی.';});
+  refresh();
+ }
+})();
 </script>
 <script type="module" src="firebase-config.js"></script>
 <script type="module" src="firebase-client.js"></script>
